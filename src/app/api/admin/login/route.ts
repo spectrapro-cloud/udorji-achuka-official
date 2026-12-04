@@ -1,0 +1,5 @@
+import { NextResponse } from 'next/server';
+import { adminConfigured, issueSession, passwordMatches, sameOrigin } from '@/lib/auth';
+export const runtime='nodejs';
+const attempts=new Map<string,{n:number;until:number}>();
+export async function POST(req:Request){if(!sameOrigin(req))return NextResponse.json({error:'Invalid origin'},{status:403});if(!adminConfigured())return NextResponse.json({error:'Admin access has not been configured.'},{status:503});const ip=(req.headers.get('x-forwarded-for')||'unknown').split(',')[0];const now=Date.now();const old=attempts.get(ip);const current=old&&old.until>now?old:{n:0,until:now+15*60000};if(current.n>=8)return NextResponse.json({error:'Too many attempts; wait 15 minutes.'},{status:429});let data;try{data=await req.json();}catch{return NextResponse.json({error:'Invalid request'},{status:400});}if(typeof data.email!=='string'||typeof data.password!=='string'||!passwordMatches(data.email,data.password)){current.n++;attempts.set(ip,current);return NextResponse.json({error:'Invalid credentials'},{status:401});}attempts.delete(ip);await issueSession();return NextResponse.json({ok:true});}
