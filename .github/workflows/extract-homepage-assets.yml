@@ -1,0 +1,41 @@
+name: Extract homepage image bundle
+
+on:
+  push:
+    branches:
+      - homepage-portrait-cultural-carousel
+
+permissions:
+  contents: write
+
+jobs:
+  extract-assets:
+    if: "!contains(github.event.head_commit.message, '[assets extracted]')"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: homepage-portrait-cultural-carousel
+          fetch-depth: 0
+      - name: Extract supplied WebP images
+        run: |
+          test -f udorji-homepage-images.zip
+          unzip -o udorji-homepage-images.zip -d .
+          test -f public/images/udorji-hero.webp
+          test -f public/images/12643.webp
+          test -f public/images/12642.webp
+          test -f public/images/12631.webp
+          test -f public/images/12632.webp
+          test -f public/images/12630.webp
+          test -f public/images/12628.webp
+          test -f public/images/12621.webp
+          rm udorji-homepage-images.zip
+      - name: Commit extracted assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images udorji-homepage-images.zip
+          git diff --cached --quiet && exit 0
+          git commit -m "Extract supplied homepage photographs [assets extracted]"
+          git push origin HEAD:homepage-portrait-cultural-carousel
