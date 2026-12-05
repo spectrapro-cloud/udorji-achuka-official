@@ -18,7 +18,7 @@ test('homepage renders the artist identity and preserves the original homepage p
 
  assert.ok(await page.getByRole('link',{name:/BOOK PERFORMANCE/i}).count()>0);
  const portraitSrc=await page.locator('.cinematic-portrait img').getAttribute('src');
- assert.match(portraitSrc||'',/udorji-original\\.jpg/);
+ assert.ok((portraitSrc||'').includes('udorji-original.jpg'));
  assert.deepEqual(errors,[]);
  await page.close();
  const published=readFileSync(new URL('../public/images/udorji-original.jpg',import.meta.url));
