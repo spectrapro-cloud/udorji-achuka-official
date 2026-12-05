@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { isAdmin, sameOrigin } from '@/lib/auth';
 import { listPromotions } from '@/lib/promotions';
 import { getConnection, saveConnection } from '@/lib/social-connections';
+import { getTikTokAccessToken, getTikTokCreatorInfo } from '@/lib/tiktok';
 import { createPrivateMediaUrl, createPublishJob, finishPublishJob, hasRecentPublishAttempt, type PublishProvider } from '@/lib/publish-jobs';
 
 export const runtime = 'nodejs';
@@ -114,6 +115,98 @@ async function publishYoutube(input: { title: string; caption: string; kind: str
   return result.id;
 }
 
+function mp4DurationSeconds(media: Buffer): number | null {
+  const marker = media.indexOf(Buffer.from('mvhd'));
+  if (marker < 4) return null;
+  const boxStart = marker - 4;
+  const version = media[boxStart + 8];
+  try {
+    if (version === 1) {
+      const timescale = media.readUInt32BE(boxStart + 20);
+      const duration = Number(media.readBigUInt64BE(boxStart + 24));
+      return timescale > 0 ? duration / timescale : null;
+    }
+    const timescale = media.readUInt32BE(boxStart + 16);
+    const duration = media.readUInt32BE(boxStart + 20);
+    return timescale > 0 ? duration / timescale : null;
+  } catch { return null; }
+}
+
+async function publishTikTok(input: { caption: string; mediaUrl: string }, connection: NonNullable<Awaited<ReturnType<typeof getConnection>>>, options: { privacyLevel: string; allowComments: boolean; allowDuet: boolean; allowStitch: boolean }) {
+  if (!/\.(mp4|mov)$/.test(input.mediaUrl.toLowerCase())) throw new Error('TikTok direct posting currently requires an MP4 or MOV video.');
+  const token = await getTikTokAccessToken(connection);
+  const creator = await getTikTokCreatorInfo(token);
+  if (!creator.privacy_level_options?.includes(options.privacyLevel)) {
+    throw new Error('Choose a TikTok privacy level from the current options shown for this creator account.');
+  }
+  const signedUrl = await createPrivateMediaUrl(input.mediaUrl);
+  const mediaResponse = await fetch(signedUrl, { cache: 'no-store', signal: AbortSignal.timeout(45000) });
+  if (!mediaResponse.ok) throw new Error('Could not retrieve the private video for TikTok upload.');
+  const media = Buffer.from(await mediaResponse.arrayBuffer());
+  if (!media.length || media.length > 100 * 1024 * 1024) throw new Error('TikTok publishing currently supports videos up to 100 MB.');
+  const duration = mp4DurationSeconds(media);
+  if (!duration) throw new Error('Could not verify this MP4 video duration. Re-export it as a standard MP4 and upload again.');
+  if (creator.max_video_post_duration_sec && duration > creator.max_video_post_duration_sec) {
+    throw new Error('This video exceeds the TikTok creator account duration limit of ' + creator.max_video_post_duration_sec + ' seconds.');
+  }
+  const contentType = input.mediaUrl.toLowerCase().endsWith('.mov') ? 'video/quicktime' : 'video/mp4';
+  const chunkSize = media.length < 5 * 1024 * 1024 ? media.length : Math.min(64 * 1024 * 1024, media.length);
+  const totalChunks = Math.ceil(media.length / chunkSize);
+  const init = await fetch('https://open.tiktokapis.com/v2/post/publish/video/init/', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json; charset=UTF-8' },
+    body: JSON.stringify({
+      post_info: {
+        title: input.caption.slice(0, 2200),
+        privacy_level: options.privacyLevel,
+        disable_comment: !options.allowComments || creator.comment_disabled,
+        disable_duet: !options.allowDuet || creator.duet_disabled,
+        disable_stitch: !options.allowStitch || creator.stitch_disabled,
+        video_cover_timestamp_ms: 1000,
+      },
+      source_info: { source: 'FILE_UPLOAD', video_size: media.length, chunk_size: chunkSize, total_chunk_count: totalChunks },
+    }),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(30000),
+  });
+  const initData = await init.json() as { data?: { publish_id?: string; upload_url?: string }; error?: { code?: string; message?: string } };
+  if (!init.ok || initData.error?.code && initData.error.code !== 'ok' || !initData.data?.publish_id || !initData.data.upload_url) {
+    throw new Error(initData.error?.message || 'TikTok could not initialise the direct post.');
+  }
+  for (let start = 0; start < media.length; start += chunkSize) {
+    const end = Math.min(start + chunkSize, media.length) - 1;
+    const chunk = media.subarray(start, end + 1);
+    const uploaded = await fetch(initData.data.upload_url, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': contentType,
+        'Content-Length': String(chunk.length),
+        'Content-Range': 'bytes ' + start + '-' + end + '/' + media.length,
+      },
+      body: chunk,
+      cache: 'no-store',
+      signal: AbortSignal.timeout(90000),
+    });
+    if (uploaded.status !== 201 && uploaded.status !== 206) throw new Error('TikTok rejected a video upload chunk. No successful publish confirmation was received.');
+  }
+  let completed = false;
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const statusResponse = await fetch('https://open.tiktokapis.com/v2/post/publish/status/fetch/', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json; charset=UTF-8' },
+      body: JSON.stringify({ publish_id: initData.data.publish_id }),
+      cache: 'no-store',
+      signal: AbortSignal.timeout(15000),
+    });
+    const statusData = await statusResponse.json() as { data?: { status?: string; fail_reason?: string }; error?: { code?: string; message?: string } };
+    if (!statusResponse.ok || statusData.error?.code && statusData.error.code !== 'ok') throw new Error(statusData.error?.message || 'TikTok publishing status could not be checked.');
+    if (statusData.data?.status === 'PUBLISH_COMPLETE') { completed = true; break; }
+    if (statusData.data?.status === 'FAILED') throw new Error('TikTok could not publish this video: ' + (statusData.data.fail_reason || 'provider rejected the upload.'));
+    await new Promise(resolve => setTimeout(resolve, 2000));
+  }
+  return { publishId: initData.data.publish_id, completed };
+}
+
 async function publishInstagram(input: { caption: string; mediaUrl: string }, connection: NonNullable<Awaited<ReturnType<typeof getConnection>>>) {
   if (!input.mediaUrl) throw new Error('Instagram publishing requires an image or Reel video.');
   const file = input.mediaUrl.toLowerCase();
@@ -153,7 +246,7 @@ export async function POST(req: Request) {
   if (!promotionId || promotionId.length > 80 || !['facebook', 'instagram', 'youtube', 'tiktok'].includes(provider) || body.approve !== true) {
     return NextResponse.json({ error: 'A valid campaign, channel and explicit publishing approval are required.' }, { status: 400 });
   }
-  if (provider !== 'facebook' && provider !== 'instagram' && provider !== 'youtube') {
+  if (provider !== 'facebook' && provider !== 'instagram' && provider !== 'youtube' && provider !== 'tiktok') {
     return NextResponse.json({ error: 'This channel adapter is not ready yet. No content was sent.' }, { status: 501 });
   }
 
@@ -173,13 +266,16 @@ export async function POST(req: Request) {
   catch { return NextResponse.json({ error: 'Could not create a publishing history record. Nothing was sent.' }, { status: 503 }); }
 
   let externalPostId: string;
+  let stillProcessing = false;
   try {
     const input = { title: promotion.title, caption: promotion.caption, kind: promotion.kind, mediaUrl: promotion.mediaUrl };
     externalPostId = provider === 'facebook'
       ? await publishFacebook(input, connection)
       : provider === 'instagram'
         ? await publishInstagram({ caption: promotion.caption, mediaUrl: promotion.mediaUrl }, connection)
-        : await publishYoutube(input, connection);
+        : provider === 'youtube'
+          ? await publishYoutube(input, connection)
+          : (() => { throw new Error('TikTok requires its creator privacy settings.'); })();
   } catch (error) {
     const message = error instanceof Error ? error.message.slice(0, 240) : 'The publishing request failed.';
     await finishPublishJob(job.id, { status: 'failed', errorCode: 'provider_publish_failed', errorMessage: message }).catch(() => undefined);
