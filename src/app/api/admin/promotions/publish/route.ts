@@ -73,7 +73,7 @@ async function googleAccessToken(connection: NonNullable<Awaited<ReturnType<type
 }
 
 async function publishYoutube(input: { title: string; caption: string; kind: string; mediaUrl: string }, connection: NonNullable<Awaited<ReturnType<typeof getConnection>>>) {
-  if (!/\\.(mp4|mov|webm)$/.test(input.mediaUrl.toLowerCase())) {
+  if (!/\.(mp4|mov|webm)$/.test(input.mediaUrl.toLowerCase())) {
     throw new Error('YouTube publishing requires a video file. Audio-only releases need a music-video or artwork video first.');
   }
   const signedUrl = await createPrivateMediaUrl(input.mediaUrl);
