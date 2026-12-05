@@ -51,7 +51,7 @@ export async function createPublishJob(promotionId: string, provider: PublishPro
 }
 
 export async function finishPublishJob(id: string, update: {
-  status: 'published' | 'failed';
+  status: 'publishing' | 'published' | 'failed';
   externalPostId?: string;
   errorCode?: string;
   errorMessage?: string;
