@@ -11,7 +11,7 @@ type GraphResult = { id?: string; error?: { message?: string; code?: number } };
 
 async function graphPost(path: string, fields: Record<string, string>): Promise<GraphResult> {
   const form = new URLSearchParams(fields);
-  const response = await fetch('https://graph.facebook.com/v23.0/' + path, {
+  const response = await fetch('https://graph.facebook.com/v27.0/' + path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: form,
@@ -60,7 +60,7 @@ async function publishInstagram(input: { caption: string; mediaUrl: string }, co
   const containerId = container.id!;
   let ready = false;
   for (let attempt = 0; attempt < 12; attempt++) {
-    const statusUrl = new URL('https://graph.facebook.com/v23.0/' + containerId);
+    const statusUrl = new URL('https://graph.facebook.com/v27.0/' + containerId);
     statusUrl.searchParams.set('fields', 'status_code');
     statusUrl.searchParams.set('access_token', connection.accessToken);
     const statusResponse = await fetch(statusUrl, { cache: 'no-store', signal: AbortSignal.timeout(15000) });
