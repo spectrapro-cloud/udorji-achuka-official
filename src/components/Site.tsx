@@ -20,9 +20,9 @@ function Hero({content}:{content:Content}) {
   <div className="cinematic-hero-inner">
    <div className="cinematic-copy">
     <span className="cinematic-eyebrow"><i/> OFFICIAL WEBSITE <b>✦</b> ABBI · DELTA STATE · NIGERIA</span>
-    <div className="cinematic-wordmark"><span>Udorji</span><strong>ACHUKA</strong></div>
+    <h1 className="cinematic-wordmark" aria-label="UDORJI ACHUKA"><span>Udorji</span><strong>ACHUKA</strong></h1>
     <div className="cinematic-official">OFFICIAL WEBSITE</div>
-    <h1 className="cinematic-tagline">Music. Culture. <em>Inspiration.</em></h1>
+    <h2 className="cinematic-tagline">Music. Culture. <em>Inspiration.</em></h2>
     <p className="cinematic-lead">{content.heroNote}</p>
     <div className="cinematic-actions"><Link className="cinematic-listen" href="/music"><Music2 size={18} fill="currentColor"/> LISTEN NOW <ArrowUpRight size={17}/></Link><Link className="cinematic-watch" href="/videos"><Play size={16} fill="currentColor"/> WATCH VIDEOS</Link></div>
     <div className="cinematic-socials">{socials.length?socials.map(s=><a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label}>{s.label.slice(0,1)}</a>):<span>TRADITION LIVES <b>✦</b> MUSIC UNITES</span>}</div>
