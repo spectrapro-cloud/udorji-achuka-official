@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, CalendarClock, CheckCircle2, Copy, ImagePlus, Link2, Music2, Send, Trash2, Video } from 'lucide-react';
+import { ArrowUpRight, Copy, ImagePlus, Link2, Music2, Send, Trash2, Video } from 'lucide-react';
 type Kind = 'music'|'video'|'photo'|'announcement';
 type Post = { id:string; title:string; caption:string; kind:Kind; mediaUrl:string; targets:string[]; scheduledFor:string; status:'draft'|'scheduled'; createdAt:string };
 const channels = [{id:'facebook',label:'Facebook',hint:'Page publishing API + Page permissions'},{id:'instagram',label:'Instagram',hint:'Professional account + publishing permissions'},{id:'youtube',label:'YouTube',hint:'Authorised channel + upload API'},{id:'tiktok',label:'TikTok',hint:'Developer approval + creator authorisation'}];
