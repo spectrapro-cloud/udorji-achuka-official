@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { isAdmin, sameOrigin } from '@/lib/auth';
 import { listPromotions } from '@/lib/promotions';
 import { getConnection } from '@/lib/social-connections';
-import { createPrivateMediaUrl, createPublishJob, finishPublishJob, type PublishProvider } from '@/lib/publish-jobs';
+import { createPrivateMediaUrl, createPublishJob, finishPublishJob, hasRecentPublishAttempt, type PublishProvider } from '@/lib/publish-jobs';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -92,6 +92,7 @@ export async function POST(req: Request) {
   const promotion = promotions.find(item => item.id === promotionId);
   if (!promotion) return NextResponse.json({ error: 'Campaign not found.' }, { status: 404 });
   if (!promotion.targets.includes(provider)) return NextResponse.json({ error: 'This channel was not selected for the campaign.' }, { status: 400 });
+  if (await hasRecentPublishAttempt(promotion.id, provider)) return NextResponse.json({ error: 'A recent publish attempt already exists for this campaign and channel. Check publishing history before retrying.' }, { status: 409 });
   const connection = await getConnection(provider);
   if (!connection) return NextResponse.json({ error: 'Connect this channel before publishing.' }, { status: 409 });
   if (connection.token_expires_at && Date.parse(connection.token_expires_at) <= Date.now()) {
@@ -102,16 +103,22 @@ export async function POST(req: Request) {
   try { job = await createPublishJob(promotion.id, provider); }
   catch { return NextResponse.json({ error: 'Could not create a publishing history record. Nothing was sent.' }, { status: 503 }); }
 
+  let externalPostId: string;
   try {
     const input = { title: promotion.title, caption: promotion.caption, kind: promotion.kind, mediaUrl: promotion.mediaUrl };
-    const externalPostId = provider === 'facebook'
+    externalPostId = provider === 'facebook'
       ? await publishFacebook(input, connection)
       : await publishInstagram({ caption: promotion.caption, mediaUrl: promotion.mediaUrl }, connection);
-    await finishPublishJob(job.id, { status: 'published', externalPostId });
-    return NextResponse.json({ ok: true, status: 'published', provider, externalPostId }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
     const message = error instanceof Error ? error.message.slice(0, 240) : 'The publishing request failed.';
     await finishPublishJob(job.id, { status: 'failed', errorCode: 'provider_publish_failed', errorMessage: message }).catch(() => undefined);
     return NextResponse.json({ error: message, status: 'failed', jobId: job.id }, { status: 502, headers: { 'Cache-Control': 'no-store' } });
+  }
+
+  try {
+    await finishPublishJob(job.id, { status: 'published', externalPostId });
+    return NextResponse.json({ ok: true, status: 'published', provider, externalPostId }, { headers: { 'Cache-Control': 'no-store' } });
+  } catch {
+    return NextResponse.json({ ok: true, status: 'published', provider, externalPostId, historyWarning: 'The platform accepted the post, but publishing history could not be updated. Do not republish; refresh the channel and history before retrying.' }, { headers: { 'Cache-Control': 'no-store' } });
   }
 }
