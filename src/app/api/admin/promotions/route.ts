@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   const text = (value: unknown, max: number) => typeof value === 'string' && value.length <= max;
   const targets = body.targets;
   const mediaUrl = body.mediaUrl;
-  const validMedia = mediaUrl === '' || (typeof mediaUrl === 'string' && ((mediaUrl.startsWith('storage://artist-promotion-private/') && /^[a-zA-Z0-9._/-]+$/.test(mediaUrl) && !mediaUrl.includes('..')) || ((mediaUrl.startsWith('/uploads/') || mediaUrl.startsWith('/images/')) && !mediaUrl.includes('..')) || safeUrl(mediaUrl)));
+  const validMedia = mediaUrl === '' || (typeof mediaUrl === 'string' && ((mediaUrl.startsWith('storage://artist-promotion-private/') && /^[a-zA-Z0-9._/-]+$/.test(mediaUrl.slice('storage://'.length)) && !mediaUrl.includes('..')) || ((mediaUrl.startsWith('/uploads/') || mediaUrl.startsWith('/images/')) && !mediaUrl.includes('..')) || safeUrl(mediaUrl)));
   if (typeof body.title !== 'string' || !text(body.title, 160) || !body.title.trim() || typeof body.caption !== 'string' || !text(body.caption, 4000) || !body.caption.trim() || !['music','video','photo','announcement'].includes(String(body.kind)) || !validMedia || !Array.isArray(targets) || targets.length > 4 || !targets.every(item => channels.includes(item as typeof channels[number])) || !['draft','scheduled'].includes(String(body.status)) || typeof body.scheduledFor !== 'string' || !text(body.scheduledFor, 40) || (body.status === 'scheduled' && (!body.scheduledFor || !Number.isFinite(Date.parse(body.scheduledFor)) || Date.parse(body.scheduledFor) < Date.now()))) {
     return NextResponse.json({ error: 'Check the title, caption, media, channels and schedule date.' }, { status: 400 });
   }
