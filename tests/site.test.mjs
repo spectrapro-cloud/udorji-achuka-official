@@ -11,3 +11,5 @@ test('admin routes remain protected without an authenticated session',async()=>{
 
 test('public routes render and unknown routes return a real 404',async()=>{for(const route of ['/','/biography','/music','/videos','/heritage','/gallery','/events','/contact']){const response=await fetch(base+route);assert.equal(response.status,200,route)}const missing=await fetch(base+'/this-page-should-not-exist');assert.equal(missing.status,404)});
 test('booking API rejects impossible calendar dates instead of normalizing them',async()=>{const response=await fetch(base+'/api/booking',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({name:'Calendar Test',email:'calendar@example.org',phone:'+12025550100',eventType:'Festival',eventDate:'2027-02-31',location:'Test Venue',message:'This date is deliberately impossible.'})});assert.equal(response.status,400)});
+
+test('admin login page is excluded from search indexing',async()=>{const response=await fetch(base+'/admin/login');assert.equal(response.status,200);const html=await response.text();assert.match(html,/<meta name="robots" content="noindex, nofollow"/i)});
