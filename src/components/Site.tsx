@@ -33,7 +33,7 @@ function Hero({content}:{content:Content}) {
    </div>
    <div className="cinematic-portrait-wrap">
     <div className="portrait-light-ring"/><div className="cinematic-portrait"><Image src="/images/udorji-original.jpg" alt="Udorji Achuka — official homepage portrait" fill priority sizes="(max-width: 760px) 88vw, 48vw" style={{objectFit:'cover',objectPosition:'center 15%'}}/></div>
-    <div className="portrait-slide-meta"><span>THE ARTIST’S WORLD</span><strong>{String(active+1).padStart(2,'0')} <i/> {String(Math.max(slideCount,1)).padStart(2,'0')}</strong><small>{slides[active]?.title||'Udorji Achuka · Portrait'}</small></div>
+    <div className="portrait-slide-meta"><span>THE ARTIST’S WORLD</span><strong>UDORJI ACHUKA <i/> OFFICIAL</strong><small>Prince Ezenwanta · Abbi, Delta State</small></div>
     <div className="portrait-nameplate"><span>THE ARTIST</span><strong>UDORJI ACHUKA</strong><small>PRINCE EZENWANTA · ABBI, DELTA STATE</small></div>
     <span className="portrait-slogan">Let Music<br/><em>Unite Us</em></span>
    </div>
