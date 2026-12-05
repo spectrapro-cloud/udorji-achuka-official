@@ -9,9 +9,10 @@ function Brand({small=false}:{small?:boolean}){return <Link href="/" className={
 function Header({page}:{page:string}){const [open,setOpen]=useState(false);useEffect(()=>{setOpen(false)},[page]);return <header className="site-header"><div className="nav-shell"><Brand/><nav className={'nav-links '+(open?'open':'')} aria-label="Main navigation">{links.map(([label,href])=><Link onClick={()=>setOpen(false)} className={href===(page==='home'?'/':'/'+page)?'active':''} key={href} href={href}>{label}</Link>)}<Link className="mobile-book" href="/contact">Book Performance <ArrowUpRight size={15}/></Link></nav><Link className="nav-book" href="/contact">BOOK PERFORMANCE <ArrowUpRight size={16}/></Link><button className="nav-toggle" onClick={()=>setOpen(!open)} aria-label={open?'Close menu':'Open menu'} aria-expanded={open}>{open?<X/>:<Menu/>}</button></div></header>}
 function SectionHeading({eyebrow,title,description,link}:{eyebrow:string;title:string;description?:string;link?:string}){return <div className="section-heading"><div><span className="eyebrow"><i/> {eyebrow}</span><h2>{title}</h2>{description&&<p>{description}</p>}</div>{link&&<Link className="text-link" href={link}>EXPLORE MORE <ArrowUpRight size={17}/></Link>}</div>}
 function Hero({content}:{content:Content}) {
- const slides=content.gallery.slice(0,5);
+ const slideCount=Math.min(content.gallery.length,5);
+ const slides=content.gallery.slice(0,slideCount);
  const [active,setActive]=useState(0);
- useEffect(()=>{if(slides.length<2)return;const timer=window.setInterval(()=>setActive(v=>(v+1)%slides.length),5200);return()=>window.clearInterval(timer)},[slides.length]);
+ useEffect(()=>{if(slideCount<2)return;const timer=window.setInterval(()=>setActive(v=>(v+1)%slideCount),5200);return()=>window.clearInterval(timer)},[slideCount]);
  const move=(step:number)=>setActive(v=>(v+step+slides.length)%slides.length);
  const socials=content.socials.slice(0,5);
  return <section className="hero cinematic-hero" id="top">
