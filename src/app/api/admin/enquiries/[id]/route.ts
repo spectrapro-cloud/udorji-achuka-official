@@ -1,0 +1,24 @@
+import { NextResponse } from 'next/server';
+import { isAdmin, sameOrigin } from '@/lib/auth';
+import { setEnquiryStatus } from '@/lib/booking';
+
+export const runtime='nodejs';
+export const dynamic='force-dynamic';
+
+export async function PATCH(req:Request,{params}:{params:Promise<{id:string}>}) {
+  if(!sameOrigin(req)||!await isAdmin()) return NextResponse.json({error:'Unauthorized'},{status:401});
+  let body:unknown;
+  try { body=await req.json(); } catch { return NextResponse.json({error:'Invalid JSON'},{status:400}); }
+  if(!body||typeof body!=='object'||!('status' in body)||!['new','read'].includes(String(body.status))) {
+    return NextResponse.json({error:'Status must be new or read.'},{status:400});
+  }
+  const {id}=await params;
+  if(!id||id.length>80) return NextResponse.json({error:'Invalid enquiry ID.'},{status:400});
+  try {
+    const updated=await setEnquiryStatus(id,body.status as 'new'|'read');
+    if(!updated) return NextResponse.json({error:'Enquiry not found.'},{status:404});
+    return NextResponse.json({ok:true});
+  } catch {
+    return NextResponse.json({error:'Could not update enquiry; verify persistent storage.'},{status:503});
+  }
+}
