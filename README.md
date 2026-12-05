@@ -77,3 +77,12 @@ The brief says “Ukwuani West” but public listings identify Abbi as being in 
 - Enquiries contain personal data: restrict server/file access and establish a retention policy before launch. The admin inbox currently reads all records and has no email notification or export.
 - Password attempts and booking attempts are throttled per process; put additional rate limiting at the HTTPS reverse proxy for a high-traffic launch.
 - For stronger operations at scale, adopt a transactional database, background notifications, backups, monitoring and a WAF after selecting and approving infrastructure.
+
+
+## Artist digital headquarters
+
+The private administrator workspace includes a Social Promotion Studio at `/admin/studio`. It stores campaign drafts and scheduling reminders in the project's Supabase database and keeps campaign media in the private `artist-promotion-private` Storage bucket. Supported campaign media includes images, audio and video.
+
+Social platform publishing is deliberately marked as not connected until the artist or authorised manager completes each platform's official OAuth and developer approval flow. The current scheduled state is a reminder/queue entry, not an automatic publisher. Music-store delivery to Spotify, YouTube Music, Audiomack and Boomplay requires a separate distributor workflow.
+
+To activate administrator access, configure `SESSION_SECRET`, `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH` in Render. Never commit those values to the repository.
