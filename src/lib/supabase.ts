@@ -11,14 +11,11 @@ function config() {
   if (!supabaseUrl || !apiSecret) {
     throw new Error('Supabase is not configured. Set SUPABASE_URL and SUPABASE_SECRET_KEY.');
   }
-  const modernSecret = apiSecret.startsWith('sb_secret_');
-  return { url: supabaseUrl, key: apiSecret, modernSecret };
+  return { url: supabaseUrl, key: apiSecret, modernSecret: apiSecret.startsWith('sb_secret_') };
 }
 
-function authHeaders(key:string, modernSecret:boolean) {
-  return modernSecret
-    ? { apikey:key }
-    : { apikey:key, Authorization:`Bearer ${key}` };
+function authHeaders(key: string, modernSecret: boolean) {
+  return modernSecret ? { apikey: key } : { apikey: key, Authorization: `Bearer ${key}` };
 }
 
 export async function supabaseRequest(path: string, init: RequestInit = {}) {
