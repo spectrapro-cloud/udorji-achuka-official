@@ -41,6 +41,14 @@ jobs:
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
 
+      - name: Configure isolated CI admin credentials
+        run: |
+          SALT=udorji-ci-test-salt-2026
+          HASH=$(node -e "process.stdout.write(require('node:crypto').scryptSync('Udorji-CI-Admin-2026!','${SALT}',64).toString('hex'))")
+          echo "SESSION_SECRET=udorji-ci-session-secret-which-is-not-used-outside-tests" >> "$GITHUB_ENV"
+          echo "ADMIN_EMAIL=ci-admin@example.org" >> "$GITHUB_ENV"
+          echo "ADMIN_PASSWORD_HASH=$SALT:$HASH" >> "$GITHUB_ENV"
+
       - name: Start production server
         run: |
           npm run start > /tmp/udorji-next.log 2>&1 &
