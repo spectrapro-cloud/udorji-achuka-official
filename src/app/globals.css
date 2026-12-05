@@ -237,3 +237,13 @@ body{background:#050b1c;color:#f7f2e8}
 .promotion-post-actions button:hover{border-color:#e6bd68;background:rgba(218,183,117,.1)}
 .promotion-post-actions button:focus-visible,.promotion-cancel-edit:focus-visible{outline:2px solid #e6bd68;outline-offset:3px}
 @media(max-width:560px){.promotion-post-actions{flex-direction:column}.promotion-cancel-edit{min-height:42px}}
+
+/* Local media preview and campaign queue filters */
+.promotion-media-preview{display:grid;gap:8px;margin:-8px 0 20px;padding:12px;border:1px solid rgba(145,174,222,.2);background:rgba(4,12,29,.65)}
+.promotion-media-preview img,.promotion-media-preview video{display:block;max-width:100%;max-height:320px;object-fit:contain;margin:auto}
+.promotion-media-preview audio{width:100%}
+.promotion-media-preview small{font-size:9px;color:#9eafca;letter-spacing:.05em}
+.promotion-filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.promotion-filters button{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid rgba(145,174,222,.24);background:transparent;color:#c3d0e5;font-size:10px}
+.promotion-filters button.active{border-color:#d7b777;background:rgba(215,183,119,.12);color:#f0d39a}
+.promotion-filters button span{color:#d7b777;font-variant-numeric:tabular-nums}
