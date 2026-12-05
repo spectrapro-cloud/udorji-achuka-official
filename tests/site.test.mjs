@@ -2,7 +2,6 @@ import {test,after} from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
 const base=process.env.TEST_URL||'http://127.0.0.1:3000';
 let browser;async function getBrowser(){return browser??=await chromium.launch({headless:true})}
 after(async()=>{await browser?.close()});
