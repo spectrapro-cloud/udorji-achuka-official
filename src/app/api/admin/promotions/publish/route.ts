@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { isAdmin, sameOrigin } from '@/lib/auth';
 import { listPromotions } from '@/lib/promotions';
-import { getConnection } from '@/lib/social-connections';
+import { getConnection, saveConnection } from '@/lib/social-connections';
 import { createPrivateMediaUrl, createPublishJob, finishPublishJob, hasRecentPublishAttempt, type PublishProvider } from '@/lib/publish-jobs';
 
 export const runtime = 'nodejs';
@@ -45,6 +45,75 @@ async function publishFacebook(input: { title: string; caption: string; kind: st
   throw new Error('Facebook publishing supports text, image and video campaigns. Audio-only uploads need a video artwork package.');
 }
 
+async function googleAccessToken(connection: NonNullable<Awaited<ReturnType<typeof getConnection>>>) {
+  if (!connection.token_expires_at || Date.parse(connection.token_expires_at) > Date.now() + 120000) return connection.accessToken;
+  if (!connection.refreshToken || !process.env.GOOGLE_CLIENT_ID || !process.env.GOOGLE_CLIENT_SECRET) {
+    throw new Error('YouTube authorisation expired. Reconnect the channel before publishing.');
+  }
+  const response = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: process.env.GOOGLE_CLIENT_ID, client_secret: process.env.GOOGLE_CLIENT_SECRET, refresh_token: connection.refreshToken, grant_type: 'refresh_token' }),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(20000),
+  });
+  const data = await response.json() as { access_token?: string; expires_in?: number };
+  if (!response.ok || !data.access_token) throw new Error('Could not refresh YouTube authorisation. Reconnect the channel.');
+  await saveConnection({
+    provider: 'youtube',
+    accountId: connection.provider_account_id,
+    accountName: connection.account_name,
+    accessToken: data.access_token,
+    refreshToken: connection.refreshToken,
+    expiresIn: Number(data.expires_in) || 3600,
+    scopes: connection.scopes || [],
+    metadata: connection.metadata || {},
+  });
+  return data.access_token;
+}
+
+async function publishYoutube(input: { title: string; caption: string; kind: string; mediaUrl: string }, connection: NonNullable<Awaited<ReturnType<typeof getConnection>>>) {
+  if (!/\\.(mp4|mov|webm)$/.test(input.mediaUrl.toLowerCase())) {
+    throw new Error('YouTube publishing requires a video file. Audio-only releases need a music-video or artwork video first.');
+  }
+  const signedUrl = await createPrivateMediaUrl(input.mediaUrl);
+  const mediaResponse = await fetch(signedUrl, { cache: 'no-store', signal: AbortSignal.timeout(45000) });
+  if (!mediaResponse.ok) throw new Error('Could not retrieve the private video for YouTube upload.');
+  const contentLength = Number(mediaResponse.headers.get('content-length') || 0);
+  if (contentLength > 100 * 1024 * 1024) throw new Error('This server-side upload currently supports videos up to 100 MB.');
+  const media = Buffer.from(await mediaResponse.arrayBuffer());
+  if (!media.length || media.length > 100 * 1024 * 1024) throw new Error('The video is empty or exceeds the current 100 MB publishing limit.');
+  const contentType = input.mediaUrl.toLowerCase().endsWith('.webm') ? 'video/webm' : input.mediaUrl.toLowerCase().endsWith('.mov') ? 'video/quicktime' : 'video/mp4';
+  const token = await googleAccessToken(connection);
+  const init = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&notifySubscribers=false', {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + token,
+      'Content-Type': 'application/json; charset=UTF-8',
+      'X-Upload-Content-Length': String(media.length),
+      'X-Upload-Content-Type': contentType,
+    },
+    body: JSON.stringify({
+      snippet: { title: input.title.slice(0, 100), description: input.caption, categoryId: input.kind === 'music' ? '10' : '22' },
+      status: { privacyStatus: 'public', selfDeclaredMadeForKids: false },
+    }),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(30000),
+  });
+  const uploadUrl = init.headers.get('location');
+  if (!init.ok || !uploadUrl) throw new Error('YouTube could not initialise this video upload. Check channel permissions and API access.');
+  const uploaded = await fetch(uploadUrl, {
+    method: 'PUT',
+    headers: { Authorization: 'Bearer ' + token, 'Content-Type': contentType, 'Content-Length': String(media.length) },
+    body: media,
+    cache: 'no-store',
+    signal: AbortSignal.timeout(120000),
+  });
+  const result = await uploaded.json() as { id?: string; error?: { message?: string } };
+  if (!uploaded.ok || !result.id) throw new Error(result.error?.message || 'YouTube video upload failed.');
+  return result.id;
+}
+
 async function publishInstagram(input: { caption: string; mediaUrl: string }, connection: NonNullable<Awaited<ReturnType<typeof getConnection>>>) {
   if (!input.mediaUrl) throw new Error('Instagram publishing requires an image or Reel video.');
   const file = input.mediaUrl.toLowerCase();
@@ -84,7 +153,7 @@ export async function POST(req: Request) {
   if (!promotionId || promotionId.length > 80 || !['facebook', 'instagram', 'youtube', 'tiktok'].includes(provider) || body.approve !== true) {
     return NextResponse.json({ error: 'A valid campaign, channel and explicit publishing approval are required.' }, { status: 400 });
   }
-  if (provider !== 'facebook' && provider !== 'instagram') {
+  if (provider !== 'facebook' && provider !== 'instagram' && provider !== 'youtube') {
     return NextResponse.json({ error: 'This channel adapter is not ready yet. No content was sent.' }, { status: 501 });
   }
 
@@ -95,7 +164,7 @@ export async function POST(req: Request) {
   if (await hasRecentPublishAttempt(promotion.id, provider)) return NextResponse.json({ error: 'A recent publish attempt already exists for this campaign and channel. Check publishing history before retrying.' }, { status: 409 });
   const connection = await getConnection(provider);
   if (!connection) return NextResponse.json({ error: 'Connect this channel before publishing.' }, { status: 409 });
-  if (connection.token_expires_at && Date.parse(connection.token_expires_at) <= Date.now()) {
+  if ((provider === 'facebook' || provider === 'instagram') && connection.token_expires_at && Date.parse(connection.token_expires_at) <= Date.now()) {
     return NextResponse.json({ error: 'This account authorisation has expired. Reconnect it before publishing.' }, { status: 409 });
   }
 
@@ -108,7 +177,9 @@ export async function POST(req: Request) {
     const input = { title: promotion.title, caption: promotion.caption, kind: promotion.kind, mediaUrl: promotion.mediaUrl };
     externalPostId = provider === 'facebook'
       ? await publishFacebook(input, connection)
-      : await publishInstagram({ caption: promotion.caption, mediaUrl: promotion.mediaUrl }, connection);
+      : provider === 'instagram'
+        ? await publishInstagram({ caption: promotion.caption, mediaUrl: promotion.mediaUrl }, connection)
+        : await publishYoutube(input, connection);
   } catch (error) {
     const message = error instanceof Error ? error.message.slice(0, 240) : 'The publishing request failed.';
     await finishPublishJob(job.id, { status: 'failed', errorCode: 'provider_publish_failed', errorMessage: message }).catch(() => undefined);
