@@ -1,27 +1,33 @@
 import 'server-only';
 
 const supabaseUrl = process.env.SUPABASE_URL?.replace(/\/$/, '');
-const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const apiSecret = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 export function supabaseReady() {
-  return Boolean(supabaseUrl && serviceKey);
+  return Boolean(supabaseUrl && apiSecret);
 }
 
 function config() {
-  if (!supabaseUrl || !serviceKey) {
-    throw new Error('Supabase is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.');
+  if (!supabaseUrl || !apiSecret) {
+    throw new Error('Supabase is not configured. Set SUPABASE_URL and SUPABASE_SECRET_KEY.');
   }
-  return { url: supabaseUrl, key: serviceKey };
+  const modernSecret = apiSecret.startsWith('sb_secret_');
+  return { url: supabaseUrl, key: apiSecret, modernSecret };
+}
+
+function authHeaders(key:string, modernSecret:boolean) {
+  return modernSecret
+    ? { apikey:key }
+    : { apikey:key, Authorization:`Bearer ${key}` };
 }
 
 export async function supabaseRequest(path: string, init: RequestInit = {}) {
-  const { url, key } = config();
+  const { url, key, modernSecret } = config();
   const response = await fetch(`${url}/rest/v1/${path}`, {
     ...init,
     cache: 'no-store',
     headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
+      ...authHeaders(key,modernSecret),
       'Content-Type': 'application/json',
       ...(init.headers || {}),
     },
@@ -39,13 +45,12 @@ export function publicMediaUrl(objectPath: string) {
 }
 
 export async function uploadSiteMedia(path: string, file: File, bytes: Buffer) {
-  const { url, key } = config();
+  const { url, key, modernSecret } = config();
   const response = await fetch(`${url}/storage/v1/object/site-media/${path.split('/').map(encodeURIComponent).join('/')}`, {
     method: 'POST',
     cache: 'no-store',
     headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
+      ...authHeaders(key,modernSecret),
       'Content-Type': file.type,
       'x-upsert': 'false',
     },
