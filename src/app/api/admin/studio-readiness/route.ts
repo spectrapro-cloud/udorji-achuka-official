@@ -21,7 +21,7 @@ export async function GET() {
 
   return NextResponse.json({
     checks,
-    publishing: { adaptersImplemented: false, scheduledWorkerImplemented: false, platforms: { facebook: true, instagram: true, youtube: true, tiktok: false }, detail: 'Facebook Page text/photo/video posts and Instagram image/Reel publishing adapters are implemented. YouTube and TikTok adapters, platform approvals and automatic scheduling worker remain pending.' },
+    publishing: { adaptersImplemented: true, scheduledWorkerImplemented: false, platforms: { facebook: true, instagram: true, youtube: true, tiktok: true }, detail: 'Facebook Page text/photo/video, Instagram image/Reel, YouTube video upload and TikTok direct video publishing adapters are implemented. Live delivery still depends on valid tokens, platform permissions and TikTok app audit. Automatic scheduled publishing worker remains pending.' },
     checkedAt: new Date().toISOString(),
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
