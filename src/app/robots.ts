@@ -1,2 +1,4 @@
 import type {MetadataRoute} from 'next';
-export default function robots():MetadataRoute.Robots{const base=process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/,'');return {rules:[{userAgent:'*',allow:'/',disallow:['/admin','/admin/','/api/']}],...(base?{sitemap:base+'/sitemap.xml'}:{})};}
+import {siteUrl} from '@/lib/site';
+export const dynamic='force-dynamic';
+export default async function robots():Promise<MetadataRoute.Robots>{return {rules:[{userAgent:'*',allow:'/',disallow:['/admin','/admin/','/api/']}],sitemap:await siteUrl('/sitemap.xml')};}
