@@ -1,6 +1,6 @@
 'use client';
 import '../app/editorial-home.css';
-import {useEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useRef,useState} from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {ArrowUpRight,ArrowDown,CalendarDays,Check,ChevronLeft,ChevronRight,Disc3,ExternalLink,MapPin,Menu,Music2,Pause,Play,Send,Volume2,VolumeX,X,Maximize2,Film,MoveUpRight} from 'lucide-react';
@@ -15,9 +15,9 @@ function Hero({content}:{content:Content}) {
  const slides=content.gallery.filter(item=>item.src!=='/images/udorji-original.jpg');
  const [active,setActive]=useState(0);
  useEffect(()=>{if(slides.length<2)return;const timer=window.setInterval(()=>setActive(v=>(v+1)%slides.length),5600);return()=>window.clearInterval(timer)},[slides.length]);
- const move=(step:number)=>setActive(v=>slides.length?(v+step+slides.length)%slides.length:0);
+ const move=useCallback((step:number)=>setActive(v=>slides.length?(v+step+slides.length)%slides.length:0),[slides.length]);
  const visibleSlides=slides.length?Array.from({length:Math.min(4,slides.length)},(_,offset)=>({slide:slides[(active+offset)%slides.length],index:(active+offset)%slides.length})):[];
- useEffect(()=>{const onKey=(event:KeyboardEvent)=>{if(event.target instanceof HTMLElement&&['INPUT','TEXTAREA','SELECT'].includes(event.target.tagName))return;if(event.key==='ArrowLeft')move(-1);if(event.key==='ArrowRight')move(1)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[slides.length]);
+ useEffect(()=>{const onKey=(event:KeyboardEvent)=>{if(event.target instanceof HTMLElement&&['INPUT','TEXTAREA','SELECT'].includes(event.target.tagName))return;if(event.key==='ArrowLeft')move(-1);if(event.key==='ArrowRight')move(1)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[move]);
  const socials=content.socials.slice(0,5);
  return <section className="hero cinematic-hero" id="top">
   <div className="cinema-backdrop" aria-hidden="true"><span className="music-orbit orbit-one"/><span className="music-orbit orbit-two"/><span className="music-note note-one">♫</span><span className="music-note note-two">♪</span><span className="music-note note-three">𝄞</span><span className="stage-beam beam-one"/><span className="stage-beam beam-two"/><span className="equalizer equalizer-left"><i/><i/><i/><i/><i/><i/><i/><i/><i/></span><span className="equalizer equalizer-right"><i/><i/><i/><i/><i/><i/><i/><i/></span></div>
