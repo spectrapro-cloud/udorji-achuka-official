@@ -122,12 +122,12 @@ function mp4DurationSeconds(media: Buffer): number | null {
   const version = media[boxStart + 8];
   try {
     if (version === 1) {
-      const timescale = media.readUInt32BE(boxStart + 20);
-      const duration = Number(media.readBigUInt64BE(boxStart + 24));
+      const timescale = media.readUInt32BE(boxStart + 28);
+      const duration = Number(media.readBigUInt64BE(boxStart + 32));
       return timescale > 0 ? duration / timescale : null;
     }
-    const timescale = media.readUInt32BE(boxStart + 16);
-    const duration = media.readUInt32BE(boxStart + 20);
+    const timescale = media.readUInt32BE(boxStart + 20);
+    const duration = media.readUInt32BE(boxStart + 24);
     return timescale > 0 ? duration / timescale : null;
   } catch { return null; }
 }
@@ -173,6 +173,8 @@ async function publishTikTok(input: { caption: string; mediaUrl: string }, conne
   if (!init.ok || initData.error?.code && initData.error.code !== 'ok' || !initData.data?.publish_id || !initData.data.upload_url) {
     throw new Error(initData.error?.message || 'TikTok could not initialise the direct post.');
   }
+  const uploadHost = new URL(initData.data.upload_url).hostname;
+  if (uploadHost !== 'open-upload.tiktokapis.com') throw new Error('TikTok returned an unexpected upload destination.');
   for (let start = 0; start < media.length; start += chunkSize) {
     const end = Math.min(start + chunkSize, media.length) - 1;
     const chunk = media.subarray(start, end + 1);
