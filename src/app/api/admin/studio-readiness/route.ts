@@ -21,7 +21,7 @@ export async function GET() {
 
   return NextResponse.json({
     checks,
-    publishing: { adaptersImplemented: false, scheduledWorkerImplemented: false, detail: 'AI-assisted copy preparation is implemented. External post delivery and automatic scheduled publishing still require provider adapters, approvals and a background worker.' },
+    publishing: { adaptersImplemented: false, scheduledWorkerImplemented: false, platforms: { facebook: true, instagram: true, youtube: false, tiktok: false }, detail: 'Facebook Page text/photo/video posts and Instagram image/Reel publishing adapters are implemented. YouTube and TikTok adapters, platform approvals and automatic scheduling worker remain pending.' },
     checkedAt: new Date().toISOString(),
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
