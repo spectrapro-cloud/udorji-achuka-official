@@ -71,6 +71,11 @@ export async function finishPublishJob(id: string, update: {
   });
 }
 
+export async function getPublishJob(id: string): Promise<PublishJob | null> {
+  const rows = await request('social_publish_jobs?select=*&id=eq.' + encodeURIComponent(id) + '&limit=1') as PublishJob[];
+  return rows[0] || null;
+}
+
 export async function listPublishJobs(limit = 50): Promise<PublishJob[]> {
   const safeLimit = Math.min(Math.max(Math.floor(limit), 1), 100);
   return await request('social_publish_jobs?select=*&order=created_at.desc&limit=' + safeLimit) as PublishJob[];
