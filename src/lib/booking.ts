@@ -9,7 +9,6 @@ const file=path.join(getDataDir(),'enquiries.json');
 let queue=Promise.resolve();
 
 export async function listEnquiries():Promise<Enquiry[]>{
- assertPersistentStorageConfigured();
  try{return JSON.parse(await fs.readFile(file,'utf8'));}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return [];throw e;}
 }
 
