@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   if (!validSignature(data,file.type)) return NextResponse.json({error:'File signature does not match its declared type.'},{status:400});
   const ext:Record<string,string>={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','audio/mpeg':'mp3','audio/mp4':'m4a','audio/wav':'wav','audio/ogg':'ogg','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'};
   const name=randomUUID()+'.'+ext[file.type];
-  const base=process.env.SUPABASE_URL?.replace(/\\/+$/,'');
+  const base=process.env.SUPABASE_URL?.replace(/\/+$/,'');
   const key=process.env.SUPABASE_SECRET_KEY;
   if (!base || !key) return NextResponse.json({error:'Private media storage is not configured.'},{status:503});
   try {
