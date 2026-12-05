@@ -230,3 +230,10 @@ body{background:#050b1c;color:#f7f2e8}
 .promotion-connected button{border:0;background:transparent;color:#d9b77c;font-size:11px;text-decoration:underline;cursor:pointer}
 .promotion-channels label{flex-wrap:wrap}
 @media(max-width:640px){.promotion-connect{padding:7px 10px;font-size:10px}.promotion-connected>div{align-items:flex-start;flex-direction:column}}
+
+/* Promotion studio editing affordances */
+.promotion-cancel-edit{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:9px;padding:11px;border:1px solid rgba(145,174,222,.3);background:transparent;color:#c8d5e8;font-size:9px;font-weight:800;letter-spacing:.14em}
+.promotion-cancel-edit:hover{border-color:#e6bd68;color:#f0d39a}
+.promotion-post-actions button:hover{border-color:#e6bd68;background:rgba(218,183,117,.1)}
+.promotion-post-actions button:focus-visible,.promotion-cancel-edit:focus-visible{outline:2px solid #e6bd68;outline-offset:3px}
+@media(max-width:560px){.promotion-post-actions{flex-direction:column}.promotion-cancel-edit{min-height:42px}}
