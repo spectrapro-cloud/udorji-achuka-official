@@ -47,3 +47,21 @@ This release implements account authorisation, encrypted token storage, account 
 ## Database
 
 Migration `20261206010000_social_account_connections.sql` creates private connection and publishing-job tables with RLS enabled and no direct anon/authenticated access. Server routes use the existing server-only Supabase secret key.
+
+## Owner-only administrator access
+
+The current authentication model is intentionally single-owner: one administrator email and one password hash are configured as Render environment variables. Team-member accounts are not enabled. Do not place passwords or secrets in GitHub.
+
+Set these variables on the Render web service:
+
+- `SESSION_SECRET`: at least 32 random characters. Generate with `openssl rand -hex 32`.
+- `ADMIN_EMAIL`: the owner's sign-in email.
+- `ADMIN_PASSWORD_HASH`: a scrypt hash in the format `salt:hash` (64-byte hash encoded as hexadecimal).
+
+Generate a hash locally in a trusted terminal (replace the example password; do not send it in chat):
+
+```bash
+node -e "const {randomBytes,scryptSync}=require('node:crypto'); const password=process.argv[1]; const salt=randomBytes(16).toString('hex'); console.log(salt+':'+scryptSync(password,salt,64).toString('hex'))" 'REPLACE_WITH_A_LONG_UNIQUE_PASSWORD'
+```
+
+Use a password manager to create and store a long unique password. Remove the example password from your shell history if your terminal records commands. Save the resulting hash—not the plaintext password—in Render. The application uses an HTTP-only, SameSite=Strict, eight-hour signed session cookie and verifies the password with timing-safe comparison. Admin routes remain inaccessible until these variables are configured.
