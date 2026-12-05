@@ -60,14 +60,18 @@ test('booking form saves a genuine request and API rejects invalid/cross-site re
  await page.close();
 });
 test('admin and social publishing APIs remain protected before owner credentials are configured',async()=>{
- const [content,promotions,upload]=await Promise.all([
+ const [content,promotions,upload,readiness,aiAssist]=await Promise.all([
   fetch(base+'/api/admin/content'),
   fetch(base+'/api/admin/promotions'),
-  fetch(base+'/api/admin/promotion-upload',{method:'POST'})
+  fetch(base+'/api/admin/promotion-upload',{method:'POST'}),
+  fetch(base+'/api/admin/studio-readiness'),
+  fetch(base+'/api/admin/ai/promotion-assist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({title:'Test release',kind:'music',targets:['facebook']})})
  ]);
  assert.equal(content.status,401);
  assert.equal(promotions.status,401);
  assert.equal(upload.status,401);
+ assert.equal(readiness.status,401);
+ assert.equal(aiAssist.status,401);
  const login=await fetch(base+'/admin',{redirect:'manual'});
  assert.equal(login.status,307);
  assert.equal(login.headers.get('location'),'/admin/login');
