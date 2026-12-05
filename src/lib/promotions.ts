@@ -15,7 +15,7 @@ type PromotionRow = {
   targets: string[]; scheduled_for: string | null; status: Promotion['status']; created_at: string;
 };
 function config() {
-  const url = process.env.SUPABASE_URL?.replace(/\\/+$/, '');
+  const url = process.env.SUPABASE_URL?.replace(/\/+$/, '');
   const key = process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) throw new Error('Persistent Supabase storage is not configured.');
   return { url, key };
