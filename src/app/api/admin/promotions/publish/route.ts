@@ -243,9 +243,14 @@ export async function POST(req: Request) {
   try { body = await req.json(); } catch { return NextResponse.json({ error: 'Invalid JSON.' }, { status: 400 }); }
   const promotionId = typeof body.promotionId === 'string' ? body.promotionId : '';
   const provider = body.provider as PublishProvider;
+  const privacyLevel = typeof body.privacyLevel === 'string' ? body.privacyLevel : '';
+  const allowComments = body.allowComments === true;
+  const allowDuet = body.allowDuet === true;
+  const allowStitch = body.allowStitch === true;
   if (!promotionId || promotionId.length > 80 || !['facebook', 'instagram', 'youtube', 'tiktok'].includes(provider) || body.approve !== true) {
     return NextResponse.json({ error: 'A valid campaign, channel and explicit publishing approval are required.' }, { status: 400 });
   }
+  if (provider === 'tiktok' && !privacyLevel) return NextResponse.json({ error: 'Select a TikTok privacy level before publishing.' }, { status: 400 });
   if (provider !== 'facebook' && provider !== 'instagram' && provider !== 'youtube' && provider !== 'tiktok') {
     return NextResponse.json({ error: 'This channel adapter is not ready yet. No content was sent.' }, { status: 501 });
   }
@@ -269,17 +274,30 @@ export async function POST(req: Request) {
   let stillProcessing = false;
   try {
     const input = { title: promotion.title, caption: promotion.caption, kind: promotion.kind, mediaUrl: promotion.mediaUrl };
-    externalPostId = provider === 'facebook'
-      ? await publishFacebook(input, connection)
-      : provider === 'instagram'
-        ? await publishInstagram({ caption: promotion.caption, mediaUrl: promotion.mediaUrl }, connection)
-        : provider === 'youtube'
-          ? await publishYoutube(input, connection)
-          : (() => { throw new Error('TikTok requires its creator privacy settings.'); })();
+    if (provider === 'tiktok') {
+      const result = await publishTikTok(
+        { caption: promotion.caption, mediaUrl: promotion.mediaUrl },
+        connection,
+        { privacyLevel, allowComments, allowDuet, allowStitch },
+      );
+      externalPostId = result.publishId;
+      stillProcessing = !result.completed;
+    } else if (provider === 'facebook') {
+      externalPostId = await publishFacebook(input, connection);
+    } else if (provider === 'instagram') {
+      externalPostId = await publishInstagram({ caption: promotion.caption, mediaUrl: promotion.mediaUrl }, connection);
+    } else {
+      externalPostId = await publishYoutube(input, connection);
+    }
   } catch (error) {
     const message = error instanceof Error ? error.message.slice(0, 240) : 'The publishing request failed.';
     await finishPublishJob(job.id, { status: 'failed', errorCode: 'provider_publish_failed', errorMessage: message }).catch(() => undefined);
     return NextResponse.json({ error: message, status: 'failed', jobId: job.id }, { status: 502, headers: { 'Cache-Control': 'no-store' } });
+  }
+
+  if (stillProcessing) {
+    await finishPublishJob(job.id, { status: 'publishing', externalPostId });
+    return NextResponse.json({ ok: true, status: 'processing', provider, publishId: externalPostId }, { status: 202, headers: { 'Cache-Control': 'no-store' } });
   }
 
   try {
