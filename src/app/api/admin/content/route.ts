@@ -2,9 +2,10 @@ import { NextResponse } from 'next/server';
 import { isAdmin,sameOrigin } from '@/lib/auth';
 import { getContent,saveContent,safeUrl, type Content } from '@/lib/content';
 import { listEnquiries } from '@/lib/booking';
+import { readJsonLimited } from '@/lib/request-body';
 export const runtime='nodejs';export const dynamic='force-dynamic';
 export async function GET(){if(!await isAdmin())return NextResponse.json({error:'Unauthorized'},{status:401});return NextResponse.json({content:await getContent(),enquiries:await listEnquiries()},{headers:{'Cache-Control':'no-store'}});}
-export async function PUT(req:Request){if(!sameOrigin(req)||!await isAdmin())return NextResponse.json({error:'Unauthorized'},{status:401});const size=Number(req.headers.get('content-length')||0);if(size>2*1024*1024)return NextResponse.json({error:'Content update is too large.'},{status:413});let input:Content;try{input=await req.json();}catch{return NextResponse.json({error:'Invalid JSON'},{status:400});}
+export async function PUT(req:Request){if(!sameOrigin(req)||!await isAdmin())return NextResponse.json({error:'Unauthorized'},{status:401});const parsed=await readJsonLimited(req,2*1024*1024);if(!parsed.ok)return NextResponse.json({error:parsed.tooLarge?'Content update is too large.':'Invalid JSON'},{status:parsed.tooLarge?413:400});const input=parsed.value as Content;
  if(!input||typeof input.biography!=='string'||input.biography.length>5000||typeof input.biographyMore!=='string'||input.biographyMore.length>8000||typeof input.heroNote!=='string'||input.heroNote.length>300||!Array.isArray(input.releases)||!Array.isArray(input.videos)||!Array.isArray(input.events)||!Array.isArray(input.gallery)||!Array.isArray(input.socials)||input.releases.length>200||input.videos.length>200||input.events.length>200||input.gallery.length>300||input.socials.length>30)return NextResponse.json({error:'Content exceeds limits or is incomplete.'},{status:400});
  const text=(v:unknown,max=500)=>typeof v==='string'&&v.length<=max;
  const media=(v:unknown)=>typeof v==='string'&& (v.startsWith('/uploads/')||v.startsWith('/images/'))&&!v.includes('..');
