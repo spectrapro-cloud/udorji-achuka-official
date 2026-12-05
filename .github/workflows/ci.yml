@@ -54,9 +54,7 @@ jobs:
           cat /tmp/udorji-next.log
           exit 1
         env:
-          SESSION_SECRET: ci-only-secret-change-this-before-production-123456
-          ADMIN_EMAIL: ci@example.invalid
-          ADMIN_PASSWORD_HASH: ci-only-salt:00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+          DATA_DIR: /tmp/udorji-ci-data
 
       - name: Run browser and API tests
         run: npm test
