@@ -7,7 +7,7 @@ Official Ukwuani traditional music artist website. Next.js 15, React 19, TypeScr
 - Public routes: `/`, `/biography`, `/music`, `/videos`, `/heritage`, `/gallery`, `/events`, `/contact`.
 - Admin routes: `/admin/login`, `/admin`. Password login, signed HttpOnly session cookies, authorized editing, uploads and private booking inbox. No admin account exists by default.
 - Client-supplied imagery is in `public/images/`. Text-bearing margins and an embedded inset were cropped on selected images. The album-cover title remains because it is artwork, not a watermark. The original hero photo was never edited.
-- Booking form makes a real POST to `/api/booking`, validates input on the server, checks Origin, uses a honeypot and per-IP throttling, and stores private enquiries in `data/enquiries.json`. It does **not** send an email or automatically confirm a booking.
+- Booking form makes a real POST to `/api/booking`, validates input on the server, checks Origin, uses a honeypot and per-IP throttling, and stores private enquiries in `enquiries.json` under the configured `DATA_DIR` (defaulting to `./data` for local development). Production writes are rejected unless `DATA_DIR` is explicitly configured. It does **not** send an email or automatically confirm a booking.
 - Audio player is connected to real audio files only after uploads through admin. Without approved audio, the public site clearly says the listening room is being prepared. Videos and events are similarly unpublished until supplied.
 - Approved event records automatically stop displaying after their event date.
 - SEO metadata, Open Graph, Person JSON-LD, `robots.txt` and conditional sitemap. Canonical domain and sitemap require a production URL.
@@ -47,16 +47,16 @@ It prompts for a password of at least 14 characters and prints `ADMIN_PASSWORD_H
 
 ## Deployment / storage
 
-Self-host a **single Node.js instance** with a persistent writable `data/` directory or volume. Admin uploads are stored under `data/uploads/` and served through `/uploads/[name]`. The JSON persistence and in-memory per-IP throttling are intentionally designed for one instance; they are **not** a clustered or serverless database. Do not deploy to an ephemeral serverless filesystem or multiple replicas unchanged. For that architecture, replace JSON storage with a proper transactional database and object store **only after approval**. No paid services were provisioned here.
+Self-host a **single Node.js instance** with a persistent writable volume and set `DATA_DIR` to its absolute mount path (for example `/var/data`). Enquiries are stored in `DATA_DIR/enquiries.json`, editable content in `DATA_DIR/content.json`, and admin uploads in `DATA_DIR/uploads/` (served through `/uploads/[name]`). In production, enquiry, content and upload writes fail closed unless `DATA_DIR` is explicitly set; this prevents the app from reporting successful writes to an ephemeral filesystem. The JSON persistence and in-memory per-IP throttling are intentionally designed for one instance; they are **not** a clustered or serverless database. Do not deploy to an ephemeral serverless filesystem or multiple replicas unchanged. For that architecture, replace JSON storage with a proper transactional database and object store **only after approval**. No paid services were provisioned here.
 
 Optional Docker build, once a verified domain is available:
 
 ```bash
 docker build --build-arg NEXT_PUBLIC_SITE_URL=https://your-verified-domain.example -t udorji-site .
-docker run -p 3000:3000 --env-file .env.production -v "$PWD/data:/app/data" udorji-site
+docker run -p 3000:3000 --env-file .env.production -e DATA_DIR=/app/data -v "$PWD/data:/app/data" udorji-site
 ```
 
-For the mounted volume, ensure the container's `node` user can write to it. Place only `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `NEXT_PUBLIC_SITE_URL` in `.env.production`; keep it out of Git. Take independent backups. Run behind a trusted reverse proxy with HTTPS and a correct `Host` header. The site must be built again if the public domain changes.
+For the mounted volume, ensure the container's `node` user can write to it. Set `DATA_DIR` to the mounted persistent volume path. Place `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `NEXT_PUBLIC_SITE_URL` in `.env.production`; keep it out of Git. Take independent backups. Run behind a trusted reverse proxy with HTTPS and a correct `Host` header. The site must be built again if the public domain changes.
 
 ## Material needed before a public launch
 

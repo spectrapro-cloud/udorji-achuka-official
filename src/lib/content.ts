@@ -1,6 +1,7 @@
 import 'server-only';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { assertPersistentStorageConfigured, getDataDir } from '@/lib/storage';
 
 export type Release = { id:string; title:string; type:'Album'|'Single'; date?:string; description?:string; artwork?:string; audio?:string; platform?:string };
 export type Video = { id:string; title:string; description?:string; youtubeId:string; thumbnail?:string };
@@ -29,10 +30,11 @@ export const defaultContent:Content = {
   {id:'costumed',src:'/images/masked-performers.webp',title:'Costumed performers',category:'Cultural moments'},
  ]
 };
-const dataFile=path.join(process.cwd(),'data','content.json');
+const dataFile=path.join(getDataDir(),'content.json');
 let writing=Promise.resolve();
 export async function getContent():Promise<Content>{ try { return {...defaultContent,...JSON.parse(await fs.readFile(dataFile,'utf8'))}; } catch(e) {if((e as NodeJS.ErrnoException).code==='ENOENT') return defaultContent; throw e;} }
 export async function saveContent(content:Content){
+ assertPersistentStorageConfigured();
  const job=writing.then(async()=>{ await fs.mkdir(path.dirname(dataFile),{recursive:true}); const tmp=dataFile+'.'+process.pid+'.tmp'; await fs.writeFile(tmp,JSON.stringify(content,null,2),{mode:0o600}); await fs.rename(tmp,dataFile); });
  writing=job.catch(()=>{}); await job;
 }
