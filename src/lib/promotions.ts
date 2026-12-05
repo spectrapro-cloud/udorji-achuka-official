@@ -42,6 +42,15 @@ export async function savePromotion(input: Omit<Promotion, 'id' | 'createdAt'>):
   if(!rows[0]) throw new Error('Promotion save returned no record.');
   return mapRow(rows[0]);
 }
+export async function updatePromotion(id: string, input: Omit<Promotion, 'id' | 'createdAt'>): Promise<Promotion> {
+  const {url,key}=config();
+  const row={title:input.title,caption:input.caption,kind:input.kind,media_url:input.mediaUrl,targets:input.targets,scheduled_for:input.scheduledFor||null,status:input.status};
+  const response=await fetch(url+'/rest/v1/social_promotions?id=eq.'+encodeURIComponent(id)+'&select=*',{method:'PATCH',headers:headers(key,{Prefer:'return=representation'}),body:JSON.stringify(row),cache:'no-store'});
+  if(!response.ok) throw new Error('Could not update the promotion.');
+  const rows=await response.json() as PromotionRow[];
+  if(!rows[0]) throw new Error('Promotion was not found.');
+  return mapRow(rows[0]);
+}
 export async function deletePromotion(id: string) {
   const {url,key}=config();
   const response=await fetch(url+'/rest/v1/social_promotions?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:headers(key,{Prefer:'return=representation'}),cache:'no-store'});
