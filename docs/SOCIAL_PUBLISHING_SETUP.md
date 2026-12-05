@@ -1,0 +1,49 @@
+# Social publishing connection setup
+
+The Professional Social Promotion Studio now has OAuth connection routes for Facebook Pages, Instagram professional accounts, YouTube channels and TikTok accounts. Provider tokens are encrypted with AES-256-GCM before being stored in the private Supabase tables. Raw tokens are never returned by the account-status API.
+
+## Render environment variables
+
+Set these on the `udorji-achuka-official` Render web service. Do not commit secrets to GitHub.
+
+| Variable | Purpose |
+| --- | --- |
+| `APP_PUBLIC_URL` | `https://udorji-achuka-official.onrender.com` |
+| `SOCIAL_TOKEN_ENCRYPTION_KEY` | 64-character hexadecimal key (32 random bytes) |
+| `META_APP_ID` | Meta developer app ID |
+| `META_APP_SECRET` | Meta developer app secret |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
+| `TIKTOK_CLIENT_KEY` | TikTok developer app client key |
+| `TIKTOK_CLIENT_SECRET` | TikTok developer app client secret |
+
+Generate the encryption key in a trusted terminal with:
+
+```bash
+openssl rand -hex 32
+```
+
+Keep the generated value private. If it is lost, previously encrypted provider tokens cannot be decrypted; disconnect and reconnect those accounts after rotating the key.
+
+## OAuth redirect URIs
+
+Register these exact HTTPS callback URLs in the corresponding developer applications:
+
+- Meta Facebook Pages: `https://udorji-achuka-official.onrender.com/api/admin/social/callback/facebook`
+- Meta Instagram: `https://udorji-achuka-official.onrender.com/api/admin/social/callback/instagram`
+- Google YouTube: `https://udorji-achuka-official.onrender.com/api/admin/social/callback/youtube`
+- TikTok: `https://udorji-achuka-official.onrender.com/api/admin/social/callback/tiktok`
+
+Meta requires a Meta app with Facebook Login and the relevant Page/Instagram permissions. Instagram publishing requires a Creator or Business account linked to an accessible Facebook Page. App review and business verification may be required before accounts outside app roles can authorise.
+
+Google requires an OAuth consent screen and an OAuth Web client. YouTube upload scopes are sensitive/restricted and may require verification. Google may return refresh tokens only when consent is granted.
+
+TikTok requires the Login Kit and Content Posting API products and approval for requested scopes. Unaudited apps may be limited to private posting.
+
+## Current implementation boundary
+
+This release implements account authorisation, encrypted token storage, account status and disconnect. It does not yet execute automatic posts to external platforms or distribute master recordings to DSPs. Publishing adapters, media-format validation, platform review workflows, scheduled job workers and distributor delivery are separate next steps. The UI must continue to describe queued items as drafts/reminders until those steps are implemented and tested.
+
+## Database
+
+Migration `20261206010000_social_account_connections.sql` creates private connection and publishing-job tables with RLS enabled and no direct anon/authenticated access. Server routes use the existing server-only Supabase secret key.
