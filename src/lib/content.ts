@@ -1,12 +1,12 @@
 import 'server-only';
-import { promises as fs } from 'node:fs';
-import path from 'node:path';
+import { supabaseRequest } from '@/lib/supabase';
 
 export type Release = { id:string; title:string; type:'Album'|'Single'; date?:string; description?:string; artwork?:string; audio?:string; platform?:string };
 export type Video = { id:string; title:string; description?:string; youtubeId:string; thumbnail?:string };
 export type Event = { id:string; title:string; date:string; location:string; details?:string; link?:string };
 export type GalleryItem = { id:string; src:string; title:string; category:'Portraits'|'Behind the scenes'|'Cultural moments'|'Events' };
 export type Content = { biography:string; biographyMore:string; heroNote:string; releases:Release[]; videos:Video[]; events:Event[]; gallery:GalleryItem[]; socials:{label:string;url:string}[] };
+
 export const defaultContent:Content = {
  biography:'Udorji Achuka, known musically as Prince Ezenwanta, is an artist rooted in Abbi, Delta State, Nigeria. His work is dedicated to Ukwuani traditional music and the living connection between sound, place, and community.',
  biographyMore:'This is an introduction to the artist and his cultural identity. His personal journey, influences, collaborators and career milestones will be expanded here when approved first-hand details are available.',
@@ -29,11 +29,33 @@ export const defaultContent:Content = {
   {id:'costumed',src:'/images/masked-performers.webp',title:'Costumed performers',category:'Cultural moments'},
  ]
 };
-const dataFile=path.join(process.cwd(),'data','content.json');
-let writing=Promise.resolve();
-export async function getContent():Promise<Content>{ try { return {...defaultContent,...JSON.parse(await fs.readFile(dataFile,'utf8'))}; } catch(e) {if((e as NodeJS.ErrnoException).code==='ENOENT') return defaultContent; throw e;} }
-export async function saveContent(content:Content){
- const job=writing.then(async()=>{ await fs.mkdir(path.dirname(dataFile),{recursive:true}); const tmp=dataFile+'.'+process.pid+'.tmp'; await fs.writeFile(tmp,JSON.stringify(content,null,2),{mode:0o600}); await fs.rename(tmp,dataFile); });
- writing=job.catch(()=>{}); await job;
+
+export async function getContent():Promise<Content> {
+  const response = await supabaseRequest("site_content?select=content&id=eq.main");
+  const rows = await response.json() as Array<{content:Content}>;
+  if (!rows[0]?.content) return defaultContent;
+  return { ...defaultContent, ...rows[0].content };
 }
-export function safeUrl(url:string){try { const u=new URL(url);return ['https:','http:'].includes(u.protocol) && !['localhost','127.0.0.1'].includes(u.hostname); }catch{return false;}}
+
+export async function saveContent(content:Content) {
+  await supabaseRequest('site_content?on_conflict=id', {
+    method:'POST',
+    headers:{ Prefer:'resolution=merge-duplicates,return=minimal' },
+    body:JSON.stringify({ id:'main', content, updated_at:new Date().toISOString() }),
+  });
+}
+
+export function safeUrl(url:string) {
+  try { const u=new URL(url); return ['https:','http:'].includes(u.protocol) && !['localhost','127.0.0.1'].includes(u.hostname); }
+  catch { return false; }
+}
+
+export function safeMedia(value:string) {
+  if (value.startsWith('/images/') && !value.includes('..')) return true;
+  try {
+    const u = new URL(value);
+    const base = process.env.SUPABASE_URL?.replace(/\/$/,'');
+    return Boolean(base && u.origin === new URL(base).origin &&
+      u.pathname.startsWith('/storage/v1/object/public/site-media/'));
+  } catch { return false; }
+}
