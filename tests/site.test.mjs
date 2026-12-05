@@ -11,8 +11,11 @@ test('homepage renders the artist identity and preserves the original homepage p
  await page.addInitScript(()=>sessionStorage.setItem('udorji-intro-seen','1'));
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base);
- assert.match(await page.locator('.cinematic-wordmark').innerText(),/UDORJI\\s+ACHUKA/i);
- assert.match(await page.locator('.cinematic-tagline').innerText(),/Music\\. Culture\\. Inspiration\\./i);
+ const identity=await page.locator('.cinematic-wordmark').innerText();
+ assert.ok(identity.includes('Udorji')&&identity.includes('ACHUKA'));
+
+ assert.ok((await page.locator('.cinematic-tagline').innerText()).includes('Music. Culture. Inspiration.'));
+
  assert.ok(await page.getByRole('link',{name:/BOOK PERFORMANCE/i}).count()>0);
  const portraitSrc=await page.locator('.cinematic-portrait img').getAttribute('src');
  assert.match(portraitSrc||'',/udorji-original\\.jpg/);
