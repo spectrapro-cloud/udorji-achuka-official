@@ -1,0 +1,113 @@
+/* Editorial rebuild — unframed, full-bleed portrait system */
+.cinematic-hero{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(42px,6vw,88px) 0 clamp(34px,5vw,68px);
+  background:
+    radial-gradient(ellipse at 82% 38%,rgba(25,66,118,.28),transparent 48%),
+    linear-gradient(135deg,#061124 0%,#091a35 54%,#030a17 100%);
+}
+.cinematic-hero:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:72px 72px;mask-image:linear-gradient(90deg,transparent,#000 45%,#000);
+}
+.cinema-backdrop{opacity:.28}
+.cinematic-hero-inner{
+  position:relative;z-index:2;width:min(1320px,calc(100% - 100px));
+  min-height:min(76vh,790px);margin:0 auto;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  align-items:center;gap:clamp(30px,5vw,90px);
+}
+.cinematic-copy{position:relative;z-index:3;padding:30px 0}
+.cinematic-eyebrow{color:#d5b66e;letter-spacing:.2em}
+.cinematic-wordmark{margin:34px 0 12px}
+.cinematic-wordmark span{font-size:clamp(64px,7.3vw,112px);font-weight:400;letter-spacing:-.055em}
+.cinematic-wordmark strong{font-size:clamp(66px,7.8vw,120px);letter-spacing:-.065em}
+.cinematic-official{color:#d5b66e;letter-spacing:.38em}
+.cinematic-tagline{font-size:clamp(25px,3vw,43px);font-weight:400;letter-spacing:-.025em}
+.cinematic-lead{max-width:390px;color:#c2ccda;font-size:15px;line-height:1.8}
+.cinematic-portrait-wrap{
+  position:relative;isolation:isolate;min-height:min(76vh,790px);height:min(76vh,790px);
+  margin:0;overflow:hidden;background:#09182c;border:0;border-radius:0;box-shadow:none;
+}
+.cinematic-portrait-wrap:before,.cinematic-portrait-wrap:after{display:none!important}
+.cinematic-portrait{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  right:auto!important;bottom:auto!important;border:0!important;border-radius:0!important;
+  clip-path:none!important;mask:none!important;overflow:hidden;background:#09182c;
+  box-shadow:none!important;transform:none!important;
+}
+.cinematic-portrait img{
+  object-fit:cover!important;object-position:center 15%!important;
+  border:0!important;border-radius:0!important;filter:none!important;
+}
+.portrait-light-ring,.portrait-slide-meta,.portrait-nameplate,.portrait-slogan{display:none!important}
+.cinematic-carousel{
+  position:relative;z-index:4;width:min(1320px,calc(100% - 100px));margin:34px auto 0;
+  padding:20px 0 14px;border:0;border-top:1px solid rgba(220,187,111,.28);
+  border-bottom:1px solid rgba(220,187,111,.18);border-radius:0;background:transparent;
+  box-shadow:none;backdrop-filter:none;
+}
+.carousel-heading>span{color:#e3c477}
+.carousel-heading>a{color:#d5dceb}
+.cinema-card{border:0!important;border-radius:0!important;background:#101e31;height:clamp(110px,13vw,180px);box-shadow:none!important}
+.cinema-card.is-active{outline:1px solid #d6b76f;outline-offset:-1px;transform:none}
+.cinema-card-play{border-radius:50%}
+.carousel-arrow{border-radius:50%;background:transparent;border-color:rgba(220,187,111,.55)}
+.carousel-progress button{border-radius:0}
+.carousel-progress button.selected{border-radius:0}
+.cinematic-scroll{margin-top:28px;color:#aebbd0}
+.intro-band{padding-top:clamp(65px,9vw,120px);padding-bottom:clamp(65px,9vw,120px)}
+.section-heading h2,.story-copy h3,.heritage-content h2{letter-spacing:-.035em}
+.story-photo,.heritage-visual,.album-art,.video-frame,.gallery-card{border-radius:0!important}
+.gallery-card{box-shadow:none!important}
+@media(max-width:760px){
+ .cinematic-hero{padding:28px 0 32px}
+ .cinematic-hero-inner{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:100%!important;min-height:0!important;gap:0!important;padding:0!important;
+ }
+ .cinematic-copy{padding:18px 22px 26px!important}
+ .cinematic-eyebrow{font-size:8px;line-height:1.7;letter-spacing:.13em}
+ .cinematic-wordmark{margin:22px 0 7px}
+ .cinematic-wordmark span{font-size:clamp(56px,14vw,82px)!important}
+ .cinematic-wordmark strong{font-size:clamp(64px,16vw,94px)!important}
+ .cinematic-official{font-size:9px;letter-spacing:.28em}
+ .cinematic-tagline{font-size:clamp(25px,7vw,34px)!important}
+ .cinematic-lead{max-width:34ch;font-size:13px;line-height:1.7;margin:10px 0 18px}
+ .cinematic-actions{max-width:420px}
+ .cinematic-socials{display:none}
+ .cinematic-portrait-wrap{
+  width:100vw!important;height:clamp(440px,128vw,680px)!important;min-height:0!important;
+  margin:0!important;left:50%;transform:translateX(-50%);border:0!important;border-radius:0!important;
+  overflow:hidden!important;background:#07152b;
+ }
+ .cinematic-portrait{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  right:auto!important;bottom:auto!important;border-radius:0!important;overflow:hidden!important;
+ }
+ .cinematic-portrait img{object-position:center 12%!important;object-fit:cover!important}
+ .cinematic-carousel{
+  width:calc(100% - 40px)!important;margin:28px auto 0!important;padding:15px 0 12px!important;
+  border-top:1px solid rgba(220,187,111,.35)!important;border-bottom:1px solid rgba(220,187,111,.2)!important;
+  border-left:0!important;border-right:0!important;border-radius:0!important;background:transparent!important;
+ }
+ .carousel-heading{gap:12px}
+ .carousel-heading>span{font-size:10px}
+ .carousel-heading>a{font-size:7px;letter-spacing:.04em}
+ .carousel-track{gap:8px}
+ .carousel-arrow{width:31px;height:31px}
+ .carousel-cards{gap:8px}
+ .cinema-card{height:clamp(100px,27vw,132px)!important;border-radius:0!important}
+ .cinema-card-title{font-size:10px}
+ .cinematic-scroll{margin-top:22px}
+}
+@media(max-width:420px){
+ .cinematic-copy{padding-left:18px!important;padding-right:18px!important}
+ .cinematic-portrait-wrap{height:clamp(420px,128vw,560px)!important}
+ .cinematic-carousel{width:calc(100% - 32px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .cinematic-hero *,.cinematic-hero *:before,.cinematic-hero *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
