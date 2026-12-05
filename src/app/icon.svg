@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Udorji Achuka">
+  <rect width="32" height="32" fill="#090a0a"/>
+  <g transform="rotate(45 16 16)">
+    <rect x="6.4" y="6.4" width="19.2" height="19.2" fill="#101111" stroke="#c59b5b" stroke-width="1.5"/>
+    <rect x="9.6" y="9.6" width="12.8" height="12.8" fill="none" stroke="#e8c891" stroke-opacity=".5" stroke-width=".9"/>
+  </g>
+  <text x="16" y="21.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#e8c891">U</text>
+</svg>

@@ -26,7 +26,6 @@ export const defaultContent:Content = {
   {id:'wide',src:'/images/festival-wide.webp',title:'Festival gathering',category:'Cultural moments'},
   {id:'gathering',src:'/images/cultural-gathering.webp',title:'Community gathering',category:'Cultural moments'},
   {id:'celebration',src:'/images/festival-celebration.webp',title:'Dance at a celebration',category:'Cultural moments'},
-  {id:'performance',src:'/images/outdoor-performance.webp',title:'Outdoor cultural scene',category:'Cultural moments'},
   {id:'costumed',src:'/images/masked-performers.webp',title:'Costumed performers',category:'Cultural moments'},
  ]
 };
