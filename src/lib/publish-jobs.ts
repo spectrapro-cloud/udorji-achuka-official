@@ -34,6 +34,12 @@ async function request(path: string, init?: RequestInit) {
   return response.status === 204 ? null : response.json();
 }
 
+export async function hasRecentPublishAttempt(promotionId: string, provider: PublishProvider): Promise<boolean> {
+  const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const rows = await request('social_publish_jobs?select=id&promotion_id=eq.' + encodeURIComponent(promotionId) + '&provider=eq.' + provider + '&status=in.(publishing,published)&created_at=gte.' + encodeURIComponent(since) + '&limit=1') as { id: string }[];
+  return rows.length > 0;
+}
+
 export async function createPublishJob(promotionId: string, provider: PublishProvider) {
   const rows = await request('social_publish_jobs?select=*&limit=1', {
     method: 'POST',
