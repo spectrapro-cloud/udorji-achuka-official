@@ -1,14 +1,15 @@
 import { NextResponse } from 'next/server';
 import { addEnquiry } from '@/lib/booking';
 import { sameOrigin } from '@/lib/auth';
+import { readJsonLimited } from '@/lib/request-body';
 export const runtime='nodejs';
 const attempts=new Map<string,{count:number;until:number}>();
 export async function POST(req:Request){
  if(!sameOrigin(req))return NextResponse.json({error:'Invalid request origin.'},{status:403});
- const size=Number(req.headers.get('content-length')||0);if(size>16*1024)return NextResponse.json({error:'Enquiry request is too large.'},{status:413});
+ 
  const ip=(req.headers.get('x-forwarded-for')||'unknown').split(',')[0].trim();const now=Date.now();const prior=attempts.get(ip);const record=prior&&prior.until>now?prior:{count:0,until:now+3600000};record.count++;attempts.set(ip,record);if(attempts.size>5000)for(const [key,value] of attempts)if(value.until<now)attempts.delete(key);
  if(record.count>6)return NextResponse.json({error:'Too many requests. Please try again later.'},{status:429});
- let body:Record<string,unknown>;try {body=await req.json();}catch{return NextResponse.json({error:'Invalid request.'},{status:400});}
+ const parsed=await readJsonLimited(req,16*1024);if(!parsed.ok)return NextResponse.json({error:parsed.tooLarge?'Enquiry request is too large.':'Invalid request.'},{status:parsed.tooLarge?413:400});const body=parsed.value as Record<string,unknown>;if(!body||typeof body!=='object'||Array.isArray(body))return NextResponse.json({error:'Invalid request.'},{status:400});
  if(body.website)return NextResponse.json({ok:true}); // honeypot: no record
  const fields=['name','email','phone','eventType','eventDate','location','message'] as const;
  const item=Object.fromEntries(fields.map(k=>[k,typeof body[k]==='string'?body[k].trim():''])) as Record<(typeof fields)[number],string>;
