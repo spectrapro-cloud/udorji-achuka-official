@@ -20,14 +20,13 @@ function authHeaders(key: string, modernSecret: boolean) {
 
 export async function supabaseRequest(path: string, init: RequestInit = {}) {
   const { url, key, modernSecret } = config();
+  const headers = new Headers(init.headers);
+  for (const [name, value] of Object.entries(authHeaders(key, modernSecret))) headers.set(name, value);
+  if (!headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
   const response = await fetch(`${url}/rest/v1/${path}`, {
     ...init,
     cache: 'no-store',
-    headers: {
-      ...authHeaders(key,modernSecret),
-      'Content-Type': 'application/json',
-      ...(init.headers || {}),
-    },
+    headers,
   });
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
@@ -47,7 +46,7 @@ export async function uploadSiteMedia(path: string, file: File, bytes: Buffer) {
     method: 'POST',
     cache: 'no-store',
     headers: {
-      ...authHeaders(key,modernSecret),
+      ...authHeaders(key, modernSecret),
       'Content-Type': file.type,
       'x-upsert': 'false',
     },
