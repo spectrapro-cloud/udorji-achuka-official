@@ -12,8 +12,10 @@ function Hero({content}:{content:Content}) {
  const slideCount=Math.min(content.gallery.length,5);
  const slides=content.gallery.slice(0,slideCount);
  const [active,setActive]=useState(0);
- useEffect(()=>{if(slideCount<2)return;const timer=window.setInterval(()=>setActive(v=>(v+1)%slideCount),5200);return()=>window.clearInterval(timer)},[slideCount]);
+ const touchStart=useRef<number|null>(null);
+ useEffect(()=>{if(slideCount<2)return;const timer=window.setInterval(()=>setActive(v=>(v+1)%slideCount),5600);return()=>window.clearInterval(timer)},[slideCount]);
  const move=(step:number)=>setActive(v=>(v+step+slides.length)%slides.length);
+ useEffect(()=>{const onKey=(event:KeyboardEvent)=>{if(event.target instanceof HTMLElement&&['INPUT','TEXTAREA','SELECT'].includes(event.target.tagName))return;if(event.key==='ArrowLeft')move(-1);if(event.key==='ArrowRight')move(1)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[slides.length]);
  const socials=content.socials.slice(0,5);
  return <section className="hero cinematic-hero" id="top">
   <div className="cinema-backdrop" aria-hidden="true"><span className="music-orbit orbit-one"/><span className="music-orbit orbit-two"/><span className="music-note note-one">♫</span><span className="music-note note-two">♪</span><span className="music-note note-three">𝄞</span><span className="stage-beam beam-one"/><span className="stage-beam beam-two"/><span className="equalizer equalizer-left"><i/><i/><i/><i/><i/><i/><i/><i/><i/></span><span className="equalizer equalizer-right"><i/><i/><i/><i/><i/><i/><i/><i/></span></div>
@@ -27,8 +29,9 @@ function Hero({content}:{content:Content}) {
     <div className="cinematic-actions"><Link className="cinematic-listen" href="/music"><Music2 size={18} fill="currentColor"/> LISTEN NOW <ArrowUpRight size={17}/></Link><Link className="cinematic-watch" href="/videos"><Play size={16} fill="currentColor"/> WATCH VIDEOS</Link></div>
     <div className="cinematic-socials">{socials.length?socials.map(s=><a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label}>{s.label.slice(0,1)}</a>):<span>TRADITION LIVES <b>✦</b> MUSIC UNITES</span>}</div>
    </div>
-   <div className="cinematic-portrait-wrap">
-    <div className="portrait-light-ring"/><div className="cinematic-portrait"><Image src="/images/udorji-original.jpg" alt="Udorji Achuka in his original white traditional outfit" fill priority sizes="(max-width: 760px) 88vw, 48vw" style={{objectFit:'cover',objectPosition:'center 15%'}}/></div>
+   <div className="cinematic-portrait-wrap" onTouchStart={event=>{touchStart.current=event.touches[0]?.clientX??null}} onTouchEnd={event=>{const start=touchStart.current;const end=event.changedTouches[0]?.clientX;touchStart.current=null;if(start!==null&&end!==undefined&&Math.abs(end-start)>48)move(end<start?1:-1)}}>
+    <div className="portrait-light-ring"/><div className="cinematic-portrait"><Image key={slides[active]?.id||'hero-portrait'} src={slides[active]?.src||'/images/udorji-original.jpg'} alt={slides[active]?.title||'Udorji Achuka in his original white traditional outfit'} fill priority sizes="(max-width: 760px) 88vw, 48vw" style={{objectFit:'cover',objectPosition:active===0?'center 15%':'center center'}}/></div>
+    <div className="portrait-slide-meta"><span>THE ARTIST’S WORLD</span><strong>{String(active+1).padStart(2,'0')} <i/> {String(Math.max(slideCount,1)).padStart(2,'0')}</strong><small>{slides[active]?.title||'Udorji Achuka · Portrait'}</small></div>
     <div className="portrait-nameplate"><span>THE ARTIST</span><strong>UDORJI ACHUKA</strong><small>PRINCE EZENWANTA · ABBI, DELTA STATE</small></div>
     <span className="portrait-slogan">Let Music<br/><em>Unite Us</em></span>
    </div>
