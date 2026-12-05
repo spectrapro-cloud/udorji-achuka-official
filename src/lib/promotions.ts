@@ -1,8 +1,4 @@
 import 'server-only';
-import { promises as fs } from 'node:fs';
-import path from 'node:path';
-import { randomUUID } from 'node:crypto';
-
 export type Promotion = {
   id: string;
   title: string;
@@ -14,42 +10,42 @@ export type Promotion = {
   status: 'draft' | 'scheduled';
   createdAt: string;
 };
-const file = path.join(process.cwd(), 'data', 'promotions.json');
-let queue = Promise.resolve();
+type PromotionRow = {
+  id: string; title: string; caption: string; kind: Promotion['kind']; media_url: string;
+  targets: string[]; scheduled_for: string | null; status: Promotion['status']; created_at: string;
+};
+function config() {
+  const url = process.env.SUPABASE_URL?.replace(/\\/+$/, '');
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!url || !key) throw new Error('Persistent Supabase storage is not configured.');
+  return { url, key };
+}
+function headers(key: string, extra: Record<string,string> = {}) {
+  return { apikey: key, 'Content-Type': 'application/json', ...extra };
+}
+function mapRow(row: PromotionRow): Promotion {
+  return { id: row.id, title: row.title, caption: row.caption, kind: row.kind, mediaUrl: row.media_url, targets: row.targets || [], scheduledFor: row.scheduled_for || '', status: row.status, createdAt: row.created_at };
+}
 export async function listPromotions(): Promise<Promotion[]> {
-  try {
-    const value = JSON.parse(await fs.readFile(file, 'utf8'));
-    return Array.isArray(value) ? value : [];
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
-    throw error;
-  }
+  const {url,key}=config();
+  const response=await fetch(url+'/rest/v1/social_promotions?select=*&order=created_at.desc',{headers:headers(key),cache:'no-store'});
+  if(!response.ok) throw new Error('Could not read the promotion queue.');
+  const rows=await response.json() as PromotionRow[];
+  return rows.map(mapRow);
 }
 export async function savePromotion(input: Omit<Promotion, 'id' | 'createdAt'>): Promise<Promotion> {
-  const job = queue.then(async () => {
-    const posts = await listPromotions();
-    const post: Promotion = { ...input, id: randomUUID(), createdAt: new Date().toISOString() };
-    posts.unshift(post);
-    await fs.mkdir(path.dirname(file), { recursive: true });
-    const tmp = file + '.' + process.pid + '.tmp';
-    await fs.writeFile(tmp, JSON.stringify(posts, null, 2), { mode: 0o600 });
-    await fs.rename(tmp, file);
-    return post;
-  });
-  queue = job.then(() => {}, () => {});
-  return job;
+  const {url,key}=config();
+  const row={title:input.title,caption:input.caption,kind:input.kind,media_url:input.mediaUrl,targets:input.targets,scheduled_for:input.scheduledFor||null,status:input.status};
+  const response=await fetch(url+'/rest/v1/social_promotions?select=*',{method:'POST',headers:headers(key,{Prefer:'return=representation'}),body:JSON.stringify(row),cache:'no-store'});
+  if(!response.ok) throw new Error('Could not save the promotion.');
+  const rows=await response.json() as PromotionRow[];
+  if(!rows[0]) throw new Error('Promotion save returned no record.');
+  return mapRow(rows[0]);
 }
 export async function deletePromotion(id: string) {
-  const job = queue.then(async () => {
-    const posts = await listPromotions();
-    const next = posts.filter(post => post.id !== id);
-    if (next.length === posts.length) return false;
-    await fs.mkdir(path.dirname(file), { recursive: true });
-    const tmp = file + '.' + process.pid + '.tmp';
-    await fs.writeFile(tmp, JSON.stringify(next, null, 2), { mode: 0o600 });
-    await fs.rename(tmp, file);
-    return true;
-  });
-  queue = job.then(() => {}, () => {});
-  return job;
+  const {url,key}=config();
+  const response=await fetch(url+'/rest/v1/social_promotions?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:headers(key,{Prefer:'return=representation'}),cache:'no-store'});
+  if(!response.ok) throw new Error('Could not delete the promotion.');
+  const rows=await response.json() as Array<{id:string}>;
+  return rows.length>0;
 }
