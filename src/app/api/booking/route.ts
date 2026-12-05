@@ -13,6 +13,7 @@ export async function POST(req:Request){
  const fields=['name','email','phone','eventType','eventDate','location','message'] as const;
  const item=Object.fromEntries(fields.map(k=>[k,typeof body[k]==='string'?body[k].trim():''])) as Record<(typeof fields)[number],string>;
  if(!item.name||item.name.length>120||!item.email||item.email.length>254||!item.phone||item.phone.length>50||!item.eventType||item.eventType.length>80||!item.eventDate||!item.location||item.location.length>180||!item.message||item.message.length>3000||item.message.length<10) return NextResponse.json({error:'Please complete all fields; your message must be at least 10 characters.'},{status:400});
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.email)||!/^[+\d\s().-]{7,50}$/.test(item.phone)||!/^\d{4}-\d{2}-\d{2}$/.test(item.eventDate)||Number.isNaN(Date.parse(item.eventDate)))return NextResponse.json({error:'Please check your email, phone and event date.'},{status:400});
+ const parsedDate=new Date(item.eventDate+'T00:00:00.000Z');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.email)||!/^[+\d\s().-]{7,50}$/.test(item.phone)||!/^\d{4}-\d{2}-\d{2}$/.test(item.eventDate)||Number.isNaN(parsedDate.getTime())||parsedDate.toISOString().slice(0,10)!==item.eventDate)return NextResponse.json({error:'Please check your email, phone and event date.'},{status:400});
  try {await addEnquiry(item);return NextResponse.json({ok:true,message:'Your enquiry was received. Our team will review it.'});}catch{ return NextResponse.json({error:'We could not save your enquiry. Please try again later.'},{status:503});}
 }
