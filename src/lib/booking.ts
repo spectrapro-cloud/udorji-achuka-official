@@ -12,6 +12,23 @@ export async function listEnquiries():Promise<Enquiry[]>{
  try{return JSON.parse(await fs.readFile(file,'utf8'));}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return [];throw e;}
 }
 
+export async function setEnquiryStatus(id:string,status:'new'|'read'):Promise<boolean>{
+ assertPersistentStorageConfigured();
+ const job=queue.then(async()=>{
+  const items=await listEnquiries();
+  const index=items.findIndex(item=>item.id===id);
+  if(index<0)return false;
+  items[index]={...items[index],status};
+  await fs.mkdir(path.dirname(file),{recursive:true});
+  const tmp=file+'.'+process.pid+'.tmp';
+  await fs.writeFile(tmp,JSON.stringify(items,null,2),{mode:0o600});
+  await fs.rename(tmp,file);
+  return true;
+ });
+ queue=job.then(()=>{},()=>{});
+ return job;
+}
+
 export async function addEnquiry(item:Omit<Enquiry,'id'|'createdAt'|'status'>){
  assertPersistentStorageConfigured();
  const job=queue.then(async()=>{
