@@ -17,7 +17,7 @@ export type PublishJob = {
 };
 
 function config() {
-  const url = process.env.SUPABASE_URL?.replace(/\\/+$/, '');
+  const url = process.env.SUPABASE_URL?.replace(/\/+$/, '');
   const key = process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) throw new Error('Publishing history storage is not configured.');
   return { url, key };
