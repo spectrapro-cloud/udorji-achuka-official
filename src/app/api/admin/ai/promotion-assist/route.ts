@@ -28,7 +28,7 @@ async function askGemini(prompt: string): Promise<ProviderResult> {
   const response = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({ model, input: prompt }),
+    body: JSON.stringify({ model, input: prompt, store: false, generation_config: { thinking_level: 'low', max_output_tokens: 700 } }),
     cache: 'no-store',
     signal: AbortSignal.timeout(25000),
   });
