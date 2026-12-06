@@ -250,3 +250,38 @@ body{background:#050b1c;color:#f7f2e8}
 
 /* Optimised Next image preview frame */
 .promotion-preview-frame{position:relative;width:100%;height:320px}
+
+
+/* Immersive live atmospheres — lightweight CSS, no third-party runtime */
+.site-page-atmospheres{isolation:isolate}
+.hero-atmosphere{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:
+ radial-gradient(ellipse at 72% 28%,rgba(24,75,142,.32),transparent 48%),
+ radial-gradient(ellipse at 18% 80%,rgba(176,126,49,.16),transparent 44%),
+ linear-gradient(125deg,rgba(4,9,22,.25),transparent 55%)}
+.hero-atmosphere:before,.hero-atmosphere:after{content:"";position:absolute;inset:-30%;background:conic-gradient(from 30deg at 50% 50%,transparent 0 18%,rgba(83,142,218,.10) 24%,transparent 32% 56%,rgba(215,171,97,.10) 63%,transparent 71%);filter:blur(42px);animation:artist-atmosphere-turn 38s linear infinite}
+.hero-atmosphere:after{inset:-15%;background:radial-gradient(ellipse at 50% 50%,transparent 25%,rgba(2,7,18,.3) 72%);animation:artist-atmosphere-breathe 12s ease-in-out infinite}
+.section{isolation:isolate;overflow:hidden}
+.section-container{position:relative;z-index:1}
+.section:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.52;background-size:180% 180%;animation:artist-atmosphere-drift 24s ease-in-out infinite alternate}
+.story-section:before{background:radial-gradient(ellipse at 10% 25%,rgba(30,87,147,.17),transparent 54%),radial-gradient(ellipse at 85% 78%,rgba(180,131,59,.12),transparent 48%)}
+.music-section:before{background:radial-gradient(ellipse at 80% 18%,rgba(151,104,45,.19),transparent 48%),radial-gradient(ellipse at 15% 85%,rgba(32,82,145,.13),transparent 50%)}
+.heritage-section:before{background:radial-gradient(ellipse at 20% 22%,rgba(190,146,76,.17),transparent 48%),radial-gradient(ellipse at 90% 88%,rgba(42,104,87,.14),transparent 50%)}
+.videos-section:before{background:radial-gradient(ellipse at 70% 18%,rgba(46,105,177,.2),transparent 48%),linear-gradient(115deg,transparent 35%,rgba(201,158,83,.08) 50%,transparent 65%)}
+.gallery-section:before{background:radial-gradient(ellipse at 15% 55%,rgba(163,117,57,.16),transparent 48%),radial-gradient(ellipse at 90% 20%,rgba(44,97,166,.14),transparent 52%)}
+.events-section:before{background:radial-gradient(ellipse at 80% 25%,rgba(176,130,61,.17),transparent 50%),radial-gradient(ellipse at 12% 85%,rgba(36,91,153,.16),transparent 48%)}
+.contact-section:before{background:radial-gradient(ellipse at 15% 18%,rgba(45,106,177,.18),transparent 50%),radial-gradient(ellipse at 85% 85%,rgba(186,139,69,.15),transparent 48%)}
+.page-banner{isolation:isolate;overflow:hidden}
+.page-banner:before{content:"";position:absolute;inset:-25%;z-index:0;pointer-events:none;opacity:.7;background-size:160% 160%;animation:artist-atmosphere-drift 19s ease-in-out infinite alternate}
+.page-banner-content{position:relative;z-index:1}
+.page-banner-biography:before{background:radial-gradient(ellipse at 70% 35%,rgba(40,102,173,.34),transparent 54%),radial-gradient(ellipse at 12% 80%,rgba(198,153,80,.16),transparent 48%)}
+.page-banner-music:before{background:radial-gradient(ellipse at 76% 28%,rgba(197,143,61,.29),transparent 48%),radial-gradient(ellipse at 20% 85%,rgba(37,87,155,.2),transparent 50%)}
+.page-banner-videos:before{background:radial-gradient(ellipse at 50% 10%,rgba(40,112,195,.34),transparent 52%),linear-gradient(120deg,transparent 35%,rgba(210,169,95,.13) 52%,transparent 68%)}
+.page-banner-heritage:before{background:radial-gradient(ellipse at 18% 25%,rgba(193,146,72,.26),transparent 50%),radial-gradient(ellipse at 82% 78%,rgba(45,115,91,.2),transparent 52%)}
+.page-banner-gallery:before{background:radial-gradient(ellipse at 65% 25%,rgba(150,105,50,.25),transparent 50%),radial-gradient(ellipse at 15% 80%,rgba(54,104,166,.24),transparent 50%)}
+.page-banner-events:before{background:radial-gradient(ellipse at 80% 30%,rgba(197,151,74,.28),transparent 52%),radial-gradient(ellipse at 15% 75%,rgba(42,96,162,.22),transparent 50%)}
+.page-banner-contact:before{background:radial-gradient(ellipse at 22% 22%,rgba(46,110,186,.3),transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(186,138,68,.2),transparent 52%)}
+@keyframes artist-atmosphere-drift{0%{background-position:0% 35%;transform:scale(1)}100%{background-position:100% 65%;transform:scale(1.08)}}
+@keyframes artist-atmosphere-turn{to{transform:rotate(360deg)}}
+@keyframes artist-atmosphere-breathe{0%,100%{opacity:.48;transform:scale(.96)}50%{opacity:.9;transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.hero-atmosphere:before,.hero-atmosphere:after,.section:before,.page-banner:before{animation:none!important}.hero-atmosphere:before{transform:none}}
+@media(max-width:760px){.section:before,.page-banner:before{opacity:.42}.hero-atmosphere:before{filter:blur(58px)}}
