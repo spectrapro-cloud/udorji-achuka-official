@@ -39,15 +39,16 @@ function Hero({content}:{content:Content}) {
     <span className="portrait-slogan">Let Music<br/><em>Unite Us</em></span>
    </div>
   </div>
-  <div className="cinematic-carousel" onMouseEnter={()=>setCarouselPaused(true)} onMouseLeave={()=>setCarouselPaused(false)} onFocusCapture={()=>setCarouselPaused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setCarouselPaused(false)}}>
+  <section className="cinematic-carousel" role="region" aria-roledescription="carousel" aria-label="Artist photographs" onMouseEnter={()=>setCarouselPaused(true)} onMouseLeave={()=>setCarouselPaused(false)} onFocusCapture={()=>setCarouselPaused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setCarouselPaused(false)}}>
    <div className="carousel-heading"><span><Music2 size={20}/> THE ARTIST’S WORLD</span><Link href="/gallery">VIEW ALL PHOTOGRAPHS <ArrowUpRight size={15}/></Link></div>
    <div className="carousel-track">
     <button className="carousel-arrow" onClick={()=>move(-1)} aria-label="Previous photograph"><ChevronLeft/></button>
-    <div className="carousel-cards">{visibleSlides.length?visibleSlides.map(({slide,index})=><button key={slide.id} onClick={()=>setActive(index)} className={'cinema-card '+(index===active?'is-active':'')} aria-label={'Show '+slide.title}><Image src={slide.src} alt={slide.title} fill sizes="(max-width:760px) 70vw, 22vw" style={{objectFit:'cover'}}/><span className="cinema-card-shade"/><span className="cinema-card-title">{slide.title}</span><span className="cinema-card-play"><Play size={15} fill="currentColor"/></span></button>):<div className="cinema-card fallback-card"><Image src="/images/udorji-original.jpg" alt="Udorji Achuka portrait" fill sizes="25vw" style={{objectFit:'cover'}}/></div>}</div>
+    <div className="carousel-cards" aria-live="off">{visibleSlides.length?visibleSlides.map(({slide,index})=><button key={slide.id} onClick={()=>setActive(index)} className={'cinema-card '+(index===active?'is-active':'')} role="group" aria-roledescription="slide" aria-label={(index+1)+' of '+slides.length+' — '+slide.title} aria-pressed={index===active}><Image src={slide.src} alt={slide.title} fill sizes="(max-width:760px) 70vw, 22vw" style={{objectFit:'cover'}}/><span className="cinema-card-shade"/><span className="cinema-card-title">{slide.title}</span><span className="cinema-card-play"><Play size={15} fill="currentColor"/></span></button>):<div className="cinema-card fallback-card"><Image src="/images/udorji-original.jpg" alt="Udorji Achuka portrait" fill sizes="25vw" style={{objectFit:'cover'}}/></div>}</div>
     <button className="carousel-arrow" onClick={()=>move(1)} aria-label="Next photograph"><ChevronRight/></button>
    </div>
-   <div className="carousel-progress">{slides.map((slide,index)=><button key={slide.id} onClick={()=>setActive(index)} className={index===active?'selected':''} aria-label={'Go to photograph '+(index+1)}/>)}</div>
-  </div>
+   <div className="carousel-progress" role="group" aria-label="Choose a photograph">{slides.map((slide,index)=><button key={slide.id} onClick={()=>setActive(index)} className={index===active?'selected':''} aria-label={'Go to photograph '+(index+1)+': '+slide.title} aria-current={index===active?'true':undefined}/>)}</div>
+   <p className="sr-only" aria-live="polite" aria-atomic="true">{slides[active]?`Showing photograph ${active+1} of ${slides.length}: ${slides[active].title}`:'Artist photographs'}</p>
+  </section>
   <a href="#intro" className="cinematic-scroll">SCROLL TO EXPLORE <ArrowDown size={14}/></a>
  </section>
 }
