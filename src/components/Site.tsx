@@ -15,8 +15,7 @@ function Hero({content}:{content:Content}) {
  const slides=content.gallery.filter(item=>item.src!=='/images/udorji-original.jpg');
  const [active,setActive]=useState(0);
  const [carouselPaused,setCarouselPaused]=useState(false);
- useEffect(()=>{if(slides.length<2||carouselPaused)return;const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');if(reducedMotion.matches||document.hidden)return;const timer=window.setInterval(()=>setActive(v=>(v+1)%slides.length),5600);return()=>window.clearInterval(timer)},[slides.length,carouselPaused]);
- useEffect(()=>{const motion=window.matchMedia('(prefers-reduced-motion: reduce)');const refresh=()=>{setActive(v=>v);};document.addEventListener('visibilitychange',refresh);motion.addEventListener?.('change',refresh);return()=>{document.removeEventListener('visibilitychange',refresh);motion.removeEventListener?.('change',refresh)}},[]);
+ useEffect(()=>{if(slides.length<2||carouselPaused)return;const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');if(reducedMotion.matches)return;const timer=window.setInterval(()=>{if(!document.hidden&&!reducedMotion.matches)setActive(v=>(v+1)%slides.length)},5600);return()=>window.clearInterval(timer)},[slides.length,carouselPaused]);
  const move=useCallback((step:number)=>setActive(v=>slides.length?(v+step+slides.length)%slides.length:0),[slides.length]);
  const visibleSlides=slides.length?Array.from({length:Math.min(4,slides.length)},(_,offset)=>({slide:slides[(active+offset)%slides.length],index:(active+offset)%slides.length})):[];
  useEffect(()=>{const onKey=(event:KeyboardEvent)=>{if(event.target instanceof HTMLElement&&['INPUT','TEXTAREA','SELECT'].includes(event.target.tagName))return;if(event.key==='ArrowLeft')move(-1);if(event.key==='ArrowRight')move(1)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[move]);
