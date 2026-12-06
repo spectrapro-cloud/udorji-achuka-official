@@ -299,3 +299,52 @@
 @media(prefers-reduced-motion:reduce){
   .page-banner:before,.page-banner:after{animation:none!important;transform:none!important;will-change:auto}
 }
+
+
+/* Homepage chapter atmospheres — subtle, individual motion as visitors scroll. */
+.story-section,.music-section,.heritage-section,.videos-section,.gallery-section,.events-section,.contact-section{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.story-section:before,.music-section:before,.heritage-section:before,
+.videos-section:before,.gallery-section:before,.events-section:before,.contact-section:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-18% -8%;
+  pointer-events:none;
+  opacity:.58;
+  background:
+    radial-gradient(ellipse at var(--chapter-x,72%) var(--chapter-y,32%),var(--chapter-glow),transparent 42%),
+    radial-gradient(ellipse at 14% 84%,rgba(193,157,99,.075),transparent 36%);
+  animation:chapter-light-breathe 22s ease-in-out infinite alternate;
+  transform:translate3d(0,0,0);
+}
+.story-section{--chapter-glow:rgba(82,124,166,.19);--chapter-x:18%;--chapter-y:28%}
+.music-section{--chapter-glow:rgba(194,151,83,.17);--chapter-x:82%;--chapter-y:26%}
+.heritage-section{--chapter-glow:rgba(116,145,91,.17);--chapter-x:78%;--chapter-y:62%}
+.videos-section{--chapter-glow:rgba(116,96,158,.16);--chapter-x:22%;--chapter-y:38%}
+.gallery-section{--chapter-glow:rgba(126,151,177,.16);--chapter-x:78%;--chapter-y:34%}
+.events-section{--chapter-glow:rgba(190,122,76,.15);--chapter-x:26%;--chapter-y:70%}
+.contact-section{--chapter-glow:rgba(76,145,145,.16);--chapter-x:76%;--chapter-y:26%}
+.story-section>.section-container,.music-section>.section-container,
+.heritage-section>.section-container,.videos-section>.section-container,
+.gallery-section>.section-container,.events-section>.section-container,
+.contact-section>.section-container{position:relative;z-index:1}
+@keyframes chapter-light-breathe{
+  from{transform:translate3d(-.7%,.4%,0) scale(1);opacity:.38}
+  to{transform:translate3d(.7%,-.4%,0) scale(1.055);opacity:.72}
+}
+@media(max-width:760px){
+  .story-section:before,.music-section:before,.heritage-section:before,
+  .videos-section:before,.gallery-section:before,.events-section:before,.contact-section:before{
+    inset:-8% -18%;opacity:.42;animation-duration:30s
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .story-section:before,.music-section:before,.heritage-section:before,
+  .videos-section:before,.gallery-section:before,.events-section:before,.contact-section:before{
+    animation:none!important;transform:none!important
+  }
+}
