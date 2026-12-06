@@ -170,3 +170,23 @@
   .brand-words strong{font-size:8px!important;letter-spacing:.015em!important}
 }
 
+
+
+/* Keyboard and touch polish for the artist photo carousel */
+.cinematic-carousel button:focus-visible,
+.site-header a:focus-visible,
+.site-header button:focus-visible,
+.cinematic-actions a:focus-visible{
+  outline:2px solid #e2c17c;
+  outline-offset:4px;
+}
+.carousel-progress button{min-width:24px;min-height:18px}
+@media(max-width:760px){
+  .carousel-arrow{width:40px;height:40px;flex:0 0 40px}
+  .carousel-progress{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cinematic-carousel .cinema-card,
+  .cinematic-carousel .carousel-arrow,
+  .cinematic-carousel .carousel-progress button{transition:none!important}
+}
