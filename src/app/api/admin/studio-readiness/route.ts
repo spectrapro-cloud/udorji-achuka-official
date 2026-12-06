@@ -16,11 +16,12 @@ export async function GET() {
     { id: 'youtube', label: 'Google OAuth credentials', ready: has('GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'), detail: 'YouTube channel authorisation.' },
     { id: 'tiktok', label: 'TikTok OAuth credentials', ready: has('TIKTOK_CLIENT_KEY', 'TIKTOK_CLIENT_SECRET'), detail: 'TikTok account authorisation.' },
     { id: 'public-url', label: 'Public callback URL', ready: Boolean(process.env.APP_PUBLIC_URL), detail: 'Must match the HTTPS URL registered with each provider.' },
+    { id: 'ai-provider', label: 'AI copy assistant', ready: has('GEMINI_API_KEY') || has('GROQ_API_KEY'), detail: 'Gemini is tried first; Groq is the fallback when configured.' },
   ];
 
   return NextResponse.json({
     checks,
-    publishing: { adaptersImplemented: false, scheduledWorkerImplemented: false, detail: 'Account authorisation is available, but external post delivery and automatic scheduling are not implemented yet.' },
+    publishing: { adaptersImplemented: true, scheduledWorkerImplemented: false, platforms: { facebook: true, instagram: true, youtube: true, tiktok: true }, detail: 'Facebook Page text/photo/video, Instagram image/Reel, YouTube video upload and TikTok direct video publishing adapters are implemented. Live delivery still depends on valid tokens, platform permissions and TikTok app audit. Automatic scheduled publishing worker remains pending.' },
     checkedAt: new Date().toISOString(),
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
