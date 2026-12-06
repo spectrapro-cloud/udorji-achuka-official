@@ -42,7 +42,19 @@ TikTok requires the Login Kit and Content Posting API products and approval for 
 
 ## Current implementation boundary
 
-This release implements account authorisation, encrypted token storage, account status and disconnect. It does not yet execute automatic posts to external platforms or distribute master recordings to DSPs. Publishing adapters, media-format validation, platform review workflows, scheduled job workers and distributor delivery are separate next steps. The UI must continue to describe queued items as drafts/reminders until those steps are implemented and tested.
+Implemented in this release:
+
+- Account authorisation for all four providers, encrypted token storage, account status and disconnect.
+- A single publish action, `POST /api/admin/promotions/publish`, that requires `approve: true` in the request body and posts to the selected connected accounts: a Facebook Page post, an Instagram media publish, a YouTube video upload and a TikTok direct video post.
+- Publish job rows in `social_publish_jobs` recording queued/publishing/published/failed state, attempts and the external post ID.
+
+Not implemented yet:
+
+- A background scheduler. A scheduled draft stores its due date as a reminder; publishing still needs an administrator to trigger it.
+- Delivery of master recordings to DSPs (Spotify, YouTube Music, Audiomack, Boomplay); that needs a separate distributor workflow.
+- Retry policy for failed posts, and platform media-format checks before the provider sees the file. Provider limits and app review still apply at publish time.
+
+Until the scheduler exists, the UI should describe scheduled items as reminders rather than guaranteed future posts.
 
 ## Database
 
