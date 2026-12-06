@@ -160,3 +160,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .release-empty h3{color:var(--ink);font:clamp(1.8rem,3vw,2.6rem) Georgia,serif}
 .release-empty p{max-width:58ch;margin:0 auto;line-height:1.8;font-size:14px}
 @media(max-width:700px){.release-entry{grid-template-columns:28px minmax(95px,32%) minmax(0,1fr);gap:12px;padding:20px 0}.release-entry-copy h3{font-size:1.7rem}.release-tracklist{grid-template-columns:1fr}.release-entry-copy>p{font-size:12px}}
+
+/* Remove every legacy near-black surface from the approved visual system */
+.hero,.cinematic-hero,.cinematic-portrait,.title-sequence,.lightbox,.lightbox-filmstrip button,
+.admin-login,.admin-shell,.promotion-page,.nav-links{
+ background-color:var(--abyss-blue)!important;
+ color:var(--warm-ivory)!important;
+}
+.hero{background:radial-gradient(ellipse at 70% 42%,var(--ocean-500),var(--deep-ocean) 48%,var(--abyss-blue) 100%)!important}
+.cinematic-portrait{background:var(--deep-ocean)!important;box-shadow:0 28px 80px rgba(5,42,69,.42),0 0 65px rgba(42,127,168,.16)!important}
+.title-sequence{background:radial-gradient(ellipse at 50% 45%,var(--ocean-500),var(--deep-ocean) 58%,var(--abyss-blue) 100%)!important;color:var(--warm-ivory)!important}
+.title-sequence>span,.title-sequence>small{color:var(--shallows)!important}
+.title-sequence>button{background:var(--deep-ocean)!important;color:var(--warm-ivory)!important;border-color:var(--champagne)!important}
+.lightbox{background:radial-gradient(ellipse at 50% 42%,var(--ocean-500),var(--abyss-blue) 78%)!important}
+.lightbox-filmstrip button{background:var(--deep-ocean)!important}
+.admin-login{background:radial-gradient(circle at 60% 20%,var(--ocean-500),var(--abyss-blue) 68%)!important}
+.promotion-page{background:radial-gradient(ellipse at 80% 0%,var(--ocean-500),var(--deep-ocean) 48%,var(--abyss-blue))!important}
+.nav-links{background:var(--deep-ocean)!important}
+.hero-noise{opacity:.12}
+.story-photo:after{background:linear-gradient(0deg,rgba(5,42,69,.5),transparent 30%)!important}
+.portrait-image:after{background:linear-gradient(0deg,rgba(5,42,69,.7),transparent 21%,transparent 79%,rgba(5,42,69,.03))!important}
+@media(prefers-reduced-motion:reduce){.title-sequence{display:none!important}}
