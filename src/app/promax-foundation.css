@@ -123,3 +123,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   font-weight:700;letter-spacing:.18em;line-height:1.8;text-align:center;
 }
 @media(max-width:760px){.heritage-closing-quote{padding:1.5rem .5rem;letter-spacing:.12em}}
+
+/* Additional public architecture: News, Press and Media */
+.news-section,.press-section{background:var(--warm-ivory)!important;color:var(--ink)!important}
+.news-empty{position:relative;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:48px;border:1px solid var(--wet-sand);background:var(--architectural-white);overflow:hidden}
+.news-empty>svg{color:var(--antique-bronze);margin-bottom:18px}
+.news-empty h3,.press-biography h3{font:clamp(1.8rem,3vw,2.8rem)/1.15 Georgia,'Times New Roman',serif;color:var(--ink);max-width:18ch}
+.news-empty p,.press-assets p{max-width:62ch;color:var(--ink-soft);font-size:14px;line-height:1.85}
+.news-empty .outline-index{color:rgba(5,42,69,.06)}
+.press-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.7fr);gap:26px;align-items:start}
+.press-biography,.press-assets{padding:clamp(22px,4vw,44px);background:var(--architectural-white);border:1px solid var(--wet-sand)}
+.press-biography h3{margin:22px 0 26px}
+.press-biography p{max-width:65ch;color:var(--ink-soft);font-size:14px;line-height:1.95;margin-bottom:20px}
+.press-assets{display:grid;gap:0}
+.press-assets .eyebrow{margin-bottom:20px}
+.press-assets>a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 0;border-top:1px solid var(--wet-sand);color:var(--ink);font-size:13px}
+.press-assets>a svg{color:var(--antique-bronze)}
+.press-assets p{margin:22px 0 0;font-size:12px}
+@media(max-width:760px){.press-grid{grid-template-columns:1fr}.news-empty{padding:28px;min-height:250px}}
