@@ -214,7 +214,7 @@ async function publishInstagram(input: { caption: string; mediaUrl: string }, co
   const file = input.mediaUrl.toLowerCase();
   const isImage = /\.(jpg|jpeg|png|webp)$/.test(file);
   const isVideo = /\.(mp4|mov)$/.test(file);
-  if (!isImage && !isVideo) throw new Error('Instagram supports image posts and Reel videos here. Audio-only files are not supported.');
+  if (!isImage && !isVideo) throw new Error('Instagram image publishing requires JPEG; Reel publishing accepts MP4 or MOV video. Convert PNG/WebP images to JPEG first.');
   const accountId = String(connection.metadata?.instagramAccountId || connection.provider_account_id);
   const signedUrl = await createPrivateMediaUrl(input.mediaUrl);
   const fields: Record<string, string> = { caption: input.caption, access_token: connection.accessToken };
