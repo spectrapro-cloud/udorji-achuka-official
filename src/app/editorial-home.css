@@ -111,3 +111,19 @@
 @media(prefers-reduced-motion:reduce){
  .cinematic-hero *,.cinematic-hero *:before,.cinematic-hero *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
 }
+
+
+/* Official artist identity: PRINCE | Udorji Achuka - Ezenwanta */
+.brand-words strong{font-size:clamp(10px,.9vw,13px);letter-spacing:.105em}
+.brand-words small{letter-spacing:.32em}
+.cinematic-wordmark{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.cinematic-wordmark>span:first-child{font:600 clamp(15px,1.25vw,19px)/1 Arial,Helvetica,sans-serif;letter-spacing:.38em;color:#d5b66e}
+.cinematic-wordmark strong{font:400 clamp(43px,5.25vw,78px)/.98 Georgia,'Times New Roman',serif;letter-spacing:-.045em;white-space:nowrap}
+.cinematic-wordmark .cinematic-alias{font:500 11px/1.5 Arial,Helvetica,sans-serif;letter-spacing:.42em;color:#d5b66e;margin-top:8px}
+@media(max-width:760px){
+ .brand-words strong{font-size:10px;letter-spacing:.06em}
+ .cinematic-wordmark{gap:5px}
+ .cinematic-wordmark>span:first-child{font-size:13px!important;letter-spacing:.32em}
+ .cinematic-wordmark strong{font-size:clamp(32px,9vw,49px)!important;letter-spacing:-.045em;white-space:normal}
+ .cinematic-wordmark .cinematic-alias{font-size:9px;letter-spacing:.36em}
+}

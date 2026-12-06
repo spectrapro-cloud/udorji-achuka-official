@@ -12,7 +12,7 @@ test('homepage renders the artist identity and preserves the original homepage p
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base);
  const identity=await page.locator('.cinematic-wordmark').innerText();
- assert.ok(identity.includes('Udorji')&&identity.includes('ACHUKA'));
+ assert.ok(identity.includes('PRINCE')&&identity.includes('Udorji Achuka')&&identity.includes('EZENWANTA'));
 
  assert.ok((await page.locator('.cinematic-tagline').innerText()).includes('Music. Culture. Inspiration.'));
 
