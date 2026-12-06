@@ -1,0 +1,103 @@
+/* MASTER BUILD PROMPT v2 — PRO MAX
+   Deep Ocean foundation. Imported after the legacy stylesheet so this system
+   deliberately supersedes the previous black/charcoal palette. */
+:root{
+  color-scheme:light;
+  --abyss-blue:#052A45;
+  --deep-ocean:#0A3556;
+  --ocean-500:#12496F;
+  --azure-500:#2A7FA8;
+  --azure-300:#5FA8C7;
+  --seafoam:#8FC4D4;
+  --shallows:#C9E2E9;
+  --architectural-white:#FFFFFF;
+  --warm-ivory:#F7F3EB;
+  --shell:#EFE8DC;
+  --wet-sand:#DCCDB8;
+  --champagne:#C6A75F;
+  --antique-bronze:#8C6A3F;
+  --ink:#0E3A56;
+  --ink-soft:#3C5F76;
+  --ink-faint:#6E8899;
+  --on-water:#F7F3EB;
+  --on-water-soft:rgba(247,243,235,.78);
+  --black:var(--abyss-blue);
+  --dark:var(--deep-ocean);
+  --panel:var(--ocean-500);
+  --gold:var(--champagne);
+  --bright:var(--shallows);
+  --cream:var(--warm-ivory);
+  --muted:var(--ink-soft);
+  --line:rgba(198,167,95,.34);
+}
+html{background:var(--abyss-blue);scroll-behavior:smooth}
+body{background:var(--warm-ivory);color:var(--ink);font-family:Manrope,Arial,sans-serif}
+::selection{background:var(--champagne);color:var(--abyss-blue)}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--seafoam)!important;outline-offset:4px}
+.site-header{background:rgba(5,42,69,.94)!important;border-bottom:1px solid rgba(198,167,95,.42)!important;box-shadow:0 8px 28px rgba(5,42,69,.12)!important}
+.brand-words strong,.nav-links>a:not(.mobile-book){color:var(--warm-ivory)!important}
+.brand-words small,.nav-links>a:hover,.nav-links>a.active{color:var(--champagne)!important}
+.brand-emblem{border-color:var(--champagne)!important;color:var(--champagne)!important;box-shadow:none!important}
+.nav-book,.cinematic-listen,.button-gold{background:var(--champagne)!important;background-image:none!important;color:var(--abyss-blue)!important;border:1px solid var(--champagne)!important;box-shadow:none!important}
+.nav-book:hover,.cinematic-listen:hover,.button-gold:hover{background:var(--shallows)!important;border-color:var(--shallows)!important}
+.cinematic-hero{background:linear-gradient(135deg,var(--abyss-blue),var(--deep-ocean) 62%,var(--ocean-500))!important;color:var(--on-water)!important}
+.cinematic-hero:before,.cinematic-hero:after{background:linear-gradient(110deg,rgba(5,42,69,.72),rgba(5,42,69,.3))!important}
+.cinematic-wordmark>span:first-child,.cinematic-wordmark .cinematic-alias,.cinematic-eyebrow,.cinematic-official{color:var(--champagne)!important}
+.cinematic-tagline,.cinematic-wordmark strong{color:var(--warm-ivory)!important}
+.cinematic-lead,.cinematic-scroll{color:var(--on-water-soft)!important}
+.cinematic-watch{color:var(--warm-ivory)!important;border-color:rgba(247,243,235,.55)!important}
+.cinematic-carousel{border-color:rgba(198,167,95,.48)!important}
+.cinema-card{background:var(--ocean-500)!important}
+.intro-band,.section,.inner-page-section{background:var(--warm-ivory)!important;color:var(--ink)!important}
+.intro-band{border-color:var(--wet-sand)!important}
+.intro-overline,.eyebrow,.section-heading .eyebrow,.corner-tag,.story-facts span{color:var(--antique-bronze)!important}
+.intro-band h2,.section-heading h2,.story-copy h3,.heritage-content h2,.music-panel h3,.heritage-research h3{color:var(--ink)!important}
+.intro-band p,.section-heading p,.story-copy p,.heritage-content p,.heritage-research p{color:var(--ink-soft)!important}
+.story-copy em,.heritage-content em,.music-panel em{color:var(--azure-500)!important}
+.story-facts>div,.heritage-point,.release-card,.video-card,.event-card,.booking-teaser,.booking-form{background:var(--architectural-white)!important;border-color:var(--wet-sand)!important;color:var(--ink)!important;box-shadow:0 12px 36px rgba(5,42,69,.07)!important}
+.story-facts strong,.heritage-point strong{color:var(--ink)!important}
+.music-panel{background:var(--deep-ocean)!important;color:var(--on-water)!important;border-color:rgba(198,167,95,.45)!important}
+.music-panel h3,.music-panel .panel-topline,.music-panel .music-panel-footer{color:var(--warm-ivory)!important}
+.music-panel p,.music-panel small,.music-panel .track-info small{color:var(--on-water-soft)!important}
+.track-row{border-color:rgba(198,167,95,.28)!important;color:var(--warm-ivory)!important}
+.track-row:hover,.track-row.playing{background:rgba(95,168,199,.14)!important}
+.empty-music{color:var(--warm-ivory)!important}
+.page-banner{background:linear-gradient(120deg,var(--abyss-blue),var(--deep-ocean) 65%,var(--ocean-500))!important;color:var(--warm-ivory)!important;border-color:rgba(198,167,95,.4)!important}
+.page-banner:before{background:radial-gradient(ellipse at 70% 38%,rgba(95,168,199,.24),transparent 48%),linear-gradient(110deg,rgba(5,42,69,.72),rgba(5,42,69,.3))!important}
+.page-banner h1,.page-banner p{color:var(--warm-ivory)!important}
+.page-banner p{opacity:.82}
+.page-banner-brand{color:var(--shallows)!important}
+.heritage-section,.videos-section,.gallery-section,.events-section,.contact-section{background:var(--shell)!important;color:var(--ink)!important}
+.heritage-visual,.story-photo,.album-art,.video-frame,.gallery-card{box-shadow:0 16px 42px rgba(5,42,69,.12)!important}
+.contact-section{background:var(--shell)!important}
+.contact-intro h3,.contact-detail strong{color:var(--ink)!important}
+.contact-detail small{color:var(--antique-bronze)!important}
+.booking-form{background:var(--architectural-white)!important}
+.booking-form label{color:var(--ink-soft)!important}
+.booking-form input,.booking-form textarea,.booking-form select{background:var(--warm-ivory)!important;color:var(--ink)!important;border-color:var(--wet-sand)!important;color-scheme:light!important}
+.booking-form input::placeholder,.booking-form textarea::placeholder{color:var(--ink-faint)!important}
+.site-footer{background:var(--deep-ocean)!important;color:var(--warm-ivory)!important;border-color:rgba(198,167,95,.38)!important}
+.footer-links strong,.footer-motto,.footer-statement span,.footer-bottom a{color:var(--champagne)!important}
+.footer-links a,.footer-bottom{color:var(--on-water-soft)!important}
+.admin-login,.admin-shell,.promotion-page{background:var(--warm-ivory)!important;color:var(--ink)!important}
+.admin-login-card,.admin-card,.admin-stats>div{background:var(--architectural-white)!important;border:1px solid var(--wet-sand)!important;color:var(--ink)!important;box-shadow:0 12px 32px rgba(5,42,69,.07)!important}
+.admin-login h1,.admin-top h1,.admin-card h2,.admin-card h3,.admin-stats strong{color:var(--ink)!important}
+.admin-login p,.admin-intro,.admin-card p,.admin-card small{color:var(--ink-soft)!important}
+.admin-sidebar{background:var(--deep-ocean)!important;border-color:rgba(198,167,95,.35)!important}
+.admin-sidebar-brand,.admin-sidebar-foot a,.admin-sidebar-foot button{color:var(--champagne)!important}
+.admin-sidebar nav button{color:var(--on-water-soft)!important}
+.admin-sidebar nav button.selected,.admin-sidebar nav button:hover{background:var(--ocean-500)!important;color:var(--warm-ivory)!important;border-left-color:var(--champagne)!important}
+.admin-login input,.admin-field input,.admin-field textarea,.admin-field select{background:var(--warm-ivory)!important;color:var(--ink)!important;border-color:var(--wet-sand)!important}
+.promotion-header,.promotion-card,.promotion-queue,.promotion-side{background:var(--deep-ocean)!important;color:var(--warm-ivory)!important;border-color:rgba(198,167,95,.35)!important}
+.promotion-title h1,.promotion-card-head strong,.promotion-side h2{color:var(--warm-ivory)!important}
+.promotion-title p,.promotion-side p{color:var(--on-water-soft)!important}
+.promotion-card input:not([type=checkbox]):not([type=file]),.promotion-card textarea,.promotion-card select{background:var(--abyss-blue)!important;color:var(--warm-ivory)!important;border-color:rgba(143,196,212,.38)!important}
+@media(max-width:760px){
+ .nav-links{background:var(--deep-ocean)!important;border-color:rgba(198,167,95,.35)!important}
+ .nav-links>a:not(.mobile-book){color:var(--warm-ivory)!important}
+ .nav-links>a.active{color:var(--champagne)!important}
+ .cinematic-hero{background:linear-gradient(160deg,var(--abyss-blue),var(--deep-ocean) 70%,var(--ocean-500))!important}
+ .admin-sidebar{position:relative;height:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
