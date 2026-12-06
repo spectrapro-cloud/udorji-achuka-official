@@ -47,7 +47,7 @@ function Hero({content}:{content:Content}) {
     <button className="carousel-arrow" onClick={()=>move(1)} aria-label="Next photograph"><ChevronRight/></button>
    </div>
    <div className="carousel-progress" role="group" aria-label="Choose a photograph">{slides.map((slide,index)=><button key={slide.id} onClick={()=>setActive(index)} className={index===active?'selected':''} aria-label={'Go to photograph '+(index+1)+': '+slide.title} aria-current={index===active?'true':undefined}/>)}</div>
-   <p className="sr-only" aria-live="polite" aria-atomic="true">{slides[active]?`Showing photograph ${active+1} of ${slides.length}: ${slides[active].title}`:'Artist photographs'}</p>
+   <p className="sr-only" aria-live="off" aria-atomic="true">{slides[active]?`Showing photograph ${active+1} of ${slides.length}: ${slides[active].title}`:'Artist photographs'}</p>
   </section>
   <a href="#intro" className="cinematic-scroll">SCROLL TO EXPLORE <ArrowDown size={14}/></a>
  </section>
