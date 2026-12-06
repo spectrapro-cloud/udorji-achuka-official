@@ -127,3 +127,46 @@
  .cinematic-wordmark strong{font-size:clamp(32px,9vw,49px)!important;letter-spacing:-.045em;white-space:normal}
  .cinematic-wordmark .cinematic-alias{font-size:9px;letter-spacing:.36em}
 }
+
+/* Responsive official artist wordmark — balanced on desktop and mobile */
+.cinematic-copy{min-width:0}
+.cinematic-wordmark{
+  width:100%;
+  max-width:100%;
+  margin:clamp(20px,2.5vw,32px) 0 12px;
+  gap:4px;
+}
+.cinematic-wordmark>span:first-child{
+  font:600 clamp(12px,.95vw,15px)/1.25 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.24em!important;
+}
+.cinematic-wordmark strong{
+  display:block;
+  max-width:100%;
+  font:400 clamp(36px,4.25vw,64px)/1.08 Georgia,'Times New Roman',serif!important;
+  letter-spacing:-.025em!important;
+  white-space:normal!important;
+  overflow-wrap:normal;
+  text-wrap:balance;
+}
+.cinematic-wordmark .cinematic-alias{
+  margin-top:5px;
+  font:500 clamp(9px,.78vw,11px)/1.5 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.28em!important;
+}
+.brand-words{min-width:0}
+.brand-words strong{white-space:nowrap}
+@media(max-width:760px){
+  .cinematic-copy{padding-left:clamp(18px,5vw,28px)!important;padding-right:clamp(18px,5vw,28px)!important}
+  .cinematic-wordmark{margin:18px 0 9px;gap:5px}
+  .cinematic-wordmark>span:first-child{font-size:12px!important;letter-spacing:.2em!important}
+  .cinematic-wordmark strong{font-size:clamp(30px,8.2vw,44px)!important;line-height:1.12!important;letter-spacing:-.02em!important}
+  .cinematic-wordmark .cinematic-alias{font-size:9px!important;letter-spacing:.24em!important}
+  .brand-words strong{font-size:clamp(8px,2.15vw,10px)!important;letter-spacing:.035em!important}
+  .brand-words small{font-size:8px;letter-spacing:.22em}
+}
+@media(max-width:360px){
+  .cinematic-wordmark strong{font-size:29px!important}
+  .brand-words strong{font-size:8px!important;letter-spacing:.015em!important}
+}
+
