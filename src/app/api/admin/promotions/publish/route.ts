@@ -212,7 +212,7 @@ async function publishTikTok(input: { caption: string; mediaUrl: string }, conne
 async function publishInstagram(input: { caption: string; mediaUrl: string }, connection: NonNullable<Awaited<ReturnType<typeof getConnection>>>) {
   if (!input.mediaUrl) throw new Error('Instagram publishing requires an image or Reel video.');
   const file = input.mediaUrl.toLowerCase();
-  const isImage = /\.(jpg|jpeg|png|webp)$/.test(file);
+  const isImage = /\.(jpg|jpeg)$/.test(file);
   const isVideo = /\.(mp4|mov)$/.test(file);
   if (!isImage && !isVideo) throw new Error('Instagram image publishing requires JPEG; Reel publishing accepts MP4 or MOV video. Convert PNG/WebP images to JPEG first.');
   const accountId = String(connection.metadata?.instagramAccountId || connection.provider_account_id);
