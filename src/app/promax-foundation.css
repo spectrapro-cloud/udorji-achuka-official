@@ -101,3 +101,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .admin-sidebar{position:relative;height:auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Origin & Heritage editorial feature */
+.story-section.inner-page-section .section-heading h2{
+  max-width:12ch;font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(3rem,7vw,6.4rem);line-height:.98;letter-spacing:-.045em;
+}
+.story-section.inner-page-section .section-heading .eyebrow{letter-spacing:.2em}
+.story-section.inner-page-section .story-copy h3{
+  font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.55rem,3vw,2.35rem);
+  line-height:1.16;letter-spacing:-.025em;
+}
+.story-section.inner-page-section .story-copy>p{
+  max-width:62ch;font-size:clamp(1rem,1.2vw,1.1rem);line-height:1.95;
+  margin-bottom:1.55rem;
+}
+.heritage-closing-quote{
+  margin-top:2.6rem;padding:2.1rem 1rem;
+  border-top:1px solid var(--champagne);border-bottom:1px solid var(--champagne);
+  color:var(--antique-bronze);font-size:clamp(.78rem,1.35vw,1rem);
+  font-weight:700;letter-spacing:.18em;line-height:1.8;text-align:center;
+}
+@media(max-width:760px){.heritage-closing-quote{padding:1.5rem .5rem;letter-spacing:.12em}}
