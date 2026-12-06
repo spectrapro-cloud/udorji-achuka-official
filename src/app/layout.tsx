@@ -7,12 +7,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(base),
     title: {
-      default: 'UDORJI ACHUKA | Prince Ezenwanta — The Voice of Ukwuani Heritage',
-      template: '%s | UDORJI ACHUKA',
+      default: 'PRINCE | Udorji Achuka - Ezenwanta — Official Artist Website',
+      template: '%s | PRINCE | Udorji Achuka - Ezenwanta',
     },
     description:
-      'The official home of Udorji Achuka, Prince Ezenwanta. Ukwuani traditional music, cultural heritage and stories from Abbi, Delta State, Nigeria.',
+      'The official website of PRINCE | Udorji Achuka - Ezenwanta. Ukwuani traditional music, cultural heritage and stories from Abbi, Delta State, Nigeria.',
     keywords: [
+      'PRINCE | Udorji Achuka - Ezenwanta',
       'Udorji Achuka',
       'Prince Ezenwanta',
       'Ukwuani traditional music',
@@ -24,9 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: 'website',
       url: base,
-      title: 'UDORJI ACHUKA — Prince Ezenwanta',
-      description: 'The Voice of Ukwuani Heritage. Tradition Lives. Music Unites.',
-      images: [{ url: '/images/udorji-original.jpg', width: 605, height: 750, alt: 'Udorji Achuka' }],
+      title: 'PRINCE | Udorji Achuka - Ezenwanta',
+      description: 'Official artist website. Ukwuani traditional music and cultural heritage from Abbi, Delta State, Nigeria.',
+      images: [{ url: '/images/udorji-original.jpg', width: 605, height: 750, alt: 'PRINCE | Udorji Achuka - Ezenwanta' }],
     },
     robots: { index: true, follow: true },
   };
