@@ -141,3 +141,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .press-assets>a svg{color:var(--antique-bronze)}
 .press-assets p{margin:22px 0 0;font-size:12px}
 @media(max-width:760px){.press-grid{grid-template-columns:1fr}.news-empty{padding:28px;min-height:250px}}
+
+/* Release catalogue — distinct from the listening hub */
+.releases-section{background:var(--warm-ivory)!important;color:var(--ink)!important}
+.releases-timeline{display:grid;gap:22px}
+.release-entry{display:grid;grid-template-columns:42px minmax(150px,220px) minmax(0,1fr);gap:clamp(16px,3vw,38px);align-items:start;padding:28px 0;border-top:1px solid var(--wet-sand)}
+.release-entry-index{padding-top:8px;color:var(--antique-bronze);font:20px Georgia,serif}
+.release-entry-art{position:relative;aspect-ratio:1;background:var(--shallows);display:grid;place-items:center;color:var(--ocean-500);overflow:hidden}
+.release-entry-copy{min-width:0}
+.release-entry-copy h3{margin:12px 0 12px;color:var(--ink);font:clamp(2rem,4vw,3.5rem)/1.05 Georgia,serif}
+.release-entry-copy>p{max-width:65ch;color:var(--ink-soft);font-size:14px;line-height:1.8}
+.release-tracklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px;padding:18px 0 18px 22px;border-top:1px solid var(--wet-sand);border-bottom:1px solid var(--wet-sand);color:var(--ink-soft);font-size:13px}
+.release-credits{margin-top:18px}
+.release-credits strong{color:var(--antique-bronze);font-size:10px;letter-spacing:.14em;margin-right:8px}
+.release-audio{display:block;width:min(100%,520px);margin:18px 0}
+.release-empty{padding:54px 30px;text-align:center;background:var(--architectural-white);border:1px solid var(--wet-sand);color:var(--ink-soft)}
+.release-empty svg{color:var(--antique-bronze);margin:0 auto 18px}
+.release-empty h3{color:var(--ink);font:clamp(1.8rem,3vw,2.6rem) Georgia,serif}
+.release-empty p{max-width:58ch;margin:0 auto;line-height:1.8;font-size:14px}
+@media(max-width:700px){.release-entry{grid-template-columns:28px minmax(95px,32%) minmax(0,1fr);gap:12px;padding:20px 0}.release-entry-copy h3{font-size:1.7rem}.release-tracklist{grid-template-columns:1fr}.release-entry-copy>p{font-size:12px}}
