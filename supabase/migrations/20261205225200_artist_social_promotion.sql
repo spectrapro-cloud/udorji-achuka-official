@@ -13,7 +13,7 @@ create table if not exists public.social_promotions (
 );
 alter table public.social_promotions enable row level security;
 revoke all on table public.social_promotions from anon, authenticated;
-grant select, insert, delete on table public.social_promotions to service_role;
+grant select, insert, update, delete on table public.social_promotions to service_role;
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
 values (
   'artist-promotion-private',
