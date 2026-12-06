@@ -24,7 +24,7 @@ function Hero({content}:{content:Content}) {
   <div className="cinematic-hero-inner">
    <div className="cinematic-copy">
     <span className="cinematic-eyebrow"><i/> OFFICIAL WEBSITE <b>✦</b> ABBI · DELTA STATE · NIGERIA</span>
-    <div className="cinematic-wordmark"><span>PRINCE</span><strong>UDORJI ACHUKA</strong><span className="cinematic-alias">— EZENWANTA —</span></div>
+    <div className="cinematic-wordmark"><span>PRINCE</span><strong>Udorji Achuka</strong><span className="cinematic-alias">— EZENWANTA —</span></div>
     <div className="cinematic-official">OFFICIAL ARTIST WEBSITE</div>
     <h1 className="cinematic-tagline">Music. Culture. <em>Inspiration.</em></h1>
     <p className="cinematic-lead">{content.heroNote}</p>
