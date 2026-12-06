@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './promax-foundation.css';
 import { siteUrl } from '@/lib/site';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -7,27 +8,26 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(base),
     title: {
-      default: 'PRINCE | Udorji Achuka - Ezenwanta — Official Artist Website',
-      template: '%s | PRINCE | Udorji Achuka - Ezenwanta',
+      default: 'PRINCE / Udorji Achuka / EZENWANTA — The Modern African Icon',
+      template: '%s | PRINCE / Udorji Achuka / EZENWANTA',
     },
     description:
-      'The official website of PRINCE | Udorji Achuka - Ezenwanta. Ukwuani traditional music, cultural heritage and stories from Abbi, Delta State, Nigeria.',
+      'The official artist website of PRINCE / Udorji Achuka / EZENWANTA — music, cultural heritage and stories rooted in Abbi-Echalla, Abbi, Ndokwa West Local Government Area, Delta State, Nigeria.',
     keywords: [
-      'PRINCE | Udorji Achuka - Ezenwanta',
+      'PRINCE / Udorji Achuka / EZENWANTA',
       'Udorji Achuka',
-      'Prince Ezenwanta',
-      'Ukwuani traditional music',
-      'Ukwuani music artist',
-      'Abbi Delta State',
-      'Ukwuani cultural heritage',
+      'Ezenwanta',
+      'Ndokwa traditional music',
+      'Abbi-Echalla',
+      'Abbi Delta State Nigeria',
       'Nigerian traditional music',
     ],
     openGraph: {
       type: 'website',
       url: base,
-      title: 'PRINCE | Udorji Achuka - Ezenwanta',
-      description: 'Official artist website. Ukwuani traditional music and cultural heritage from Abbi, Delta State, Nigeria.',
-      images: [{ url: '/images/udorji-original.jpg', width: 605, height: 750, alt: 'PRINCE | Udorji Achuka - Ezenwanta' }],
+      title: 'PRINCE / Udorji Achuka / EZENWANTA — The Modern African Icon',
+      description: 'Official artist website. Music and cultural heritage rooted in Abbi, Delta State, Nigeria.',
+      images: [{ url: '/images/udorji-original.jpg', width: 605, height: 750, alt: 'PRINCE / Udorji Achuka / EZENWANTA' }],
     },
     robots: { index: true, follow: true },
   };
