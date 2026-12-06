@@ -2,7 +2,7 @@ import 'server-only';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
-export type Release = { id:string; title:string; type:'Album'|'Single'; date?:string; description?:string; artwork?:string; audio?:string; platform?:string };
+export type Release = { id:string; title:string; type:'Album'|'EP'|'Single'|'Feature'; date?:string; description?:string; artwork?:string; audio?:string; platform?:string; tracks?:string[]; credits?:string };
 export type Video = { id:string; title:string; description?:string; youtubeId:string; thumbnail?:string };
 export type Event = { id:string; title:string; date:string; location:string; details?:string; link?:string };
 export type GalleryItem = { id:string; src:string; title:string; category:'Portraits'|'Behind the scenes'|'Cultural moments'|'Events' };
