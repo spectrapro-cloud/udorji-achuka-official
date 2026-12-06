@@ -260,7 +260,7 @@ body{background:#050b1c;color:#f7f2e8}
  linear-gradient(125deg,rgba(4,9,22,.25),transparent 55%)}
 .hero-atmosphere:before,.hero-atmosphere:after{content:"";position:absolute;inset:-30%;background:conic-gradient(from 30deg at 50% 50%,transparent 0 18%,rgba(83,142,218,.10) 24%,transparent 32% 56%,rgba(215,171,97,.10) 63%,transparent 71%);filter:blur(42px);animation:artist-atmosphere-turn 38s linear infinite}
 .hero-atmosphere:after{inset:-15%;background:radial-gradient(ellipse at 50% 50%,transparent 25%,rgba(2,7,18,.3) 72%);animation:artist-atmosphere-breathe 12s ease-in-out infinite}
-.section{isolation:isolate;overflow:hidden}
+.section{position:relative;isolation:isolate;overflow:hidden}
 .section-container{position:relative;z-index:1}
 .section:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.52;background-size:180% 180%;animation:artist-atmosphere-drift 24s ease-in-out infinite alternate}
 .story-section:before{background:radial-gradient(ellipse at 10% 25%,rgba(30,87,147,.17),transparent 54%),radial-gradient(ellipse at 85% 78%,rgba(180,131,59,.12),transparent 48%)}
@@ -270,7 +270,7 @@ body{background:#050b1c;color:#f7f2e8}
 .gallery-section:before{background:radial-gradient(ellipse at 15% 55%,rgba(163,117,57,.16),transparent 48%),radial-gradient(ellipse at 90% 20%,rgba(44,97,166,.14),transparent 52%)}
 .events-section:before{background:radial-gradient(ellipse at 80% 25%,rgba(176,130,61,.17),transparent 50%),radial-gradient(ellipse at 12% 85%,rgba(36,91,153,.16),transparent 48%)}
 .contact-section:before{background:radial-gradient(ellipse at 15% 18%,rgba(45,106,177,.18),transparent 50%),radial-gradient(ellipse at 85% 85%,rgba(186,139,69,.15),transparent 48%)}
-.page-banner{isolation:isolate;overflow:hidden}
+.page-banner{position:relative;isolation:isolate;overflow:hidden}
 .page-banner:before{content:"";position:absolute;inset:-25%;z-index:0;pointer-events:none;opacity:.7;background-size:160% 160%;animation:artist-atmosphere-drift 19s ease-in-out infinite alternate}
 .page-banner-content{position:relative;z-index:1}
 .page-banner-biography:before{background:radial-gradient(ellipse at 70% 35%,rgba(40,102,173,.34),transparent 54%),radial-gradient(ellipse at 12% 80%,rgba(198,153,80,.16),transparent 48%)}
