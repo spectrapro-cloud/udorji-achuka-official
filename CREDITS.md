@@ -20,3 +20,7 @@ The Backgrounds & Video module requires a separate source, author and licence UR
 | Booking | — | — | — | — | — | — | Not supplied |
 | Contact | — | — | — | — | — | — | Not supplied |
 
+
+## Candidate source researched (not downloaded or installed)
+
+- [Ocean Surface — Pexels](https://www.pexels.com/video/ocean-surface-7318087/) by Pavel Danilyuk. The Pexels page lists a 17-second, 1920×1080 clip and marks it Free. This is only a candidate source; the video binary and a mobile portrait crop have not been retrieved or placed in the repository. Re-check the current Pexels licence and download the approved renditions before adding this asset to the active inventory.
