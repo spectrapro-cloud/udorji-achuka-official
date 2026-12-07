@@ -94,7 +94,7 @@ To activate administrator access, configure `SESSION_SECRET`, `ADMIN_EMAIL` and 
 The private **Backgrounds & Video** module manages independent clips for Home, About, Music, Releases, Videos, Gallery, Events, News, Press, Booking and Contact. A section remains on its deep-ocean/poster fallback until an administrator enables a complete, licensed asset set. Activation validates:
 
 - Desktop H.264/WebM rendition: 1080p, 10–20 seconds, maximum 6 MB.
-- Mobile rendition: 720p, 10–20 seconds, maximum 2.5 MB.
+- Mobile portrait rendition: at least 720×1280, 10–20 seconds, maximum 2.5 MB.
 - Poster: AVIF/WebP/JPEG, maximum 120 KB.
 - Source, author and licence URL are mandatory.
 - The browser checks duration and dimensions before upload; the settings API checks the stored files, extensions and byte budgets before activation.
