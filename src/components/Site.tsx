@@ -3,7 +3,7 @@ import '../app/editorial-home.css';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import {ArrowUpRight,ArrowDown,CalendarDays,Check,ChevronLeft,ChevronRight,Disc3,ExternalLink,MapPin,Menu,Music2,Pause,Play,Send,Volume2,VolumeX,X,Maximize2,Film,MoveUpRight} from 'lucide-react';
+import {ArrowUpRight,ArrowDown,CalendarDays,Check,ChevronLeft,ChevronRight,Disc3,ExternalLink,MapPin,Menu,Music2,Pause,Play,Send,Volume2,VolumeX,X,Maximize2,Film,MoveUpRight,Newspaper} from 'lucide-react';
 import type {Content,Release} from '@/lib/content';
 const links=[['Home','/'],['Biography','/biography'],['Music','/music'],['Releases','/releases'],['Videos','/videos'],['Heritage','/heritage'],['Gallery','/gallery'],['Events','/events'],['News','/news'],['Press & Media','/press'],['Booking','/booking'],['Contact','/contact']];
 function TitleSequence(){const [visible,setVisible]=useState(false);useEffect(()=>{try{if(sessionStorage.getItem('udorji-intro-seen'))return;setVisible(true);const timer=window.setTimeout(()=>{setVisible(false);sessionStorage.setItem('udorji-intro-seen','1')},1850);return()=>window.clearTimeout(timer)}catch{return}},[]);if(!visible)return null;return <div className="title-sequence" role="status" aria-label="PRINCE | Udorji Achuka - Ezenwanta official website"><div className="title-sequence-mark">P</div><span>OFFICIAL ARTIST WEBSITE</span><strong>PRINCE <em>UDORJI ACHUKA</em></strong><i/><small>EZENWANTA · ABBI, DELTA STATE</small><button onClick={()=>{setVisible(false);try{sessionStorage.setItem('udorji-intro-seen','1')}catch{}}}>SKIP INTRO <ArrowUpRight size={13}/></button></div>}
