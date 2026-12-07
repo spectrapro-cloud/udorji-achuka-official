@@ -128,3 +128,14 @@ The shared ocean stage is a single site-wide layer. It can switch clips by page 
 ## Scheduled social publishing
 
 The repository includes a protected `POST /api/cron/social-publish` worker and a GitHub Actions workflow that checks due campaigns every five minutes. Configure `CRON_SECRET` in the Render environment and set the same value plus `SOCIAL_CRON_URL` as GitHub repository secrets. The worker is idempotent per campaign/channel, processes Facebook, Instagram and YouTube, and leaves TikTok for manual creator privacy approval. See [the social publishing setup](docs/SOCIAL_PUBLISHING_SETUP.md). No paid Render worker is required; the scheduler uses GitHub Actions and the existing Supabase campaign store.
+
+
+### Preparing the real ocean footage
+
+Use the asset pipeline after downloading and checking a licensed source clip:
+
+```bash
+bash scripts/prepare-ocean-assets.sh source-video.mp4 ocean-output 10
+```
+
+It produces silent 30 fps ping-pong MP4s (desktop 1920×1080, 2.5–6 MB; mobile 1280×720, at most 2.5 MB) and separate exact-framing AVIF posters (each at most 120 KB). The source segment is 5–10 seconds and the finished forward/reverse loop is 10–20 seconds. Upload the four output files to the matching page in Backgrounds & Video, then enter the source author and licence details before enabling it. Press uses only a narrow waterline band on its ivory page surface.
