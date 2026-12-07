@@ -43,7 +43,7 @@ test('mobile navigation, gallery lightbox and reduced motion work',async()=>{
 });
 test('booking form saves a genuine request and API rejects invalid/cross-site requests',async()=>{
  const page=await (await getBrowser()).newPage();
- await page.goto(base+'/contact');
+ await page.goto(base+'/booking');
  await page.locator('[name=name]').fill('Automated Test');
  await page.locator('[name=email]').fill('automated@example.org');
  await page.locator('[name=phone]').fill('+12025550100');
