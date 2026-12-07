@@ -180,3 +180,5 @@ html[data-reduce-motion=true] .pm-portrait-frame img{animation:none}
 .promax-site :focus-visible{outline:2px solid var(--champagne);outline-offset:4px}
 
 .pm-video-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--deep-ocean)}
+
+.pm-press{background:var(--warm-ivory)}
