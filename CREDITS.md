@@ -15,8 +15,8 @@ The Backgrounds & Video module requires a separate source, author and licence UR
 | Videos | — | — | — | — | — | — | Not supplied |
 | Gallery | — | — | — | — | — | — | Not supplied |
 | Events | — | — | — | — | — | — | Not supplied |
-| News | — | — | — | — | — | — | Not supplied |\n| Press | — | — | — | — | — | — | Not supplied |
+| News | — | — | — | — | — | — | Not supplied |
+| Press | — | — | — | — | — | — | Not supplied |
 | Booking | — | — | — | — | — | — | Not supplied |
 | Contact | — | — | — | — | — | — | Not supplied |
 
-Press & Media intentionally uses a warm-ivory editorial surface rather than a full-bleed video.
