@@ -5,7 +5,7 @@ import path from 'node:path';
 export type Track={id:string;title:string;album?:string;artist?:string;audio?:string;artwork?:string;credits?:string;duration?:string;order:number;published:boolean};
 export type Release = { id:string; title:string; type:'Album'|'EP'|'Single'|'Feature'; date?:string; description?:string; artwork?:string; audio?:string; platform?:string; platforms?:{name:string;url:string}[]; tracks?:string[]; credits?:string };
 export type NewsArticle={id:string;title:string;summary:string;body:string;category:string;date:string;status:'draft'|'published'};
-export type Video = { id:string; title:string; description?:string; youtubeId:string; thumbnail?:string };
+export type Video = { id:string; title:string; description?:string; youtubeId?:string; videoFile?:string; poster?:string; thumbnail?:string };
 export type Event = { id:string; title:string; date:string; location:string; details?:string; link?:string };
 export type GalleryItem = { id:string; src:string; title:string; category:'Portraits'|'Behind the scenes'|'Cultural moments'|'Events' };
 export type PressCopy={shortBio:string;mediumBio:string;longBio:string;shortApproved:boolean;mediumApproved:boolean;longApproved:boolean;quotes:string[];logo:string;mediaContact:string;mediaEmail:string;factSheet:string};
