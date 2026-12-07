@@ -171,3 +171,9 @@ html[data-reduce-motion=true] .pm-portrait-frame img{animation:none}
 .pm-intro-band,.pm-biography,.pm-music-room,.pm-releases,.pm-video-grid,.pm-gallery,.pm-events,.pm-news-grid,.pm-press,.pm-contact-layout{background:rgba(247,243,235,.88)}
 .pm-latest,.pm-catalogue-mini,.pm-home-highlights>div,.pm-inquiry-form{background:rgba(239,232,220,.9)}
 .pm-home-sectors{background:rgba(247,243,235,.9)}
+
+.pm-skip-link{position:fixed;left:16px;top:12px;z-index:200;transform:translateY(-160%);padding:13px 16px;background:var(--champagne);color:var(--abyss-blue);font:700 10px Manrope,Arial,sans-serif;letter-spacing:.12em}
+.pm-skip-link:focus{transform:translateY(0)}
+.pm-carousel-controls button{width:44px;height:44px}
+.pm-gallery-filters button{min-height:44px}
+.promax-site :focus-visible{outline:2px solid var(--champagne);outline-offset:4px}
