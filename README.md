@@ -87,3 +87,18 @@ The private administrator workspace includes a Social Promotion Studio at `/admi
 Social platform publishing is deliberately marked as not connected until the artist or authorised manager completes each platform's official OAuth and developer approval flow. The current scheduled state is a reminder/queue entry, not an automatic publisher. Music-store delivery to Spotify, YouTube Music, Audiomack and Boomplay requires a separate distributor workflow.
 
 To activate administrator access, configure `SESSION_SECRET`, `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH` in Render. Never commit those values to the repository.
+
+
+## Deep Ocean background pipeline
+
+The private **Backgrounds & Video** module manages independent clips for Home, About, Music, Releases, Videos, Gallery, Events, News, Booking and Contact. A section remains on its deep-ocean/poster fallback until an administrator enables a complete, licensed asset set. Activation validates:
+
+- Desktop H.264/WebM rendition: 1080p, 10–20 seconds, maximum 6 MB.
+- Mobile rendition: 720p, 10–20 seconds, maximum 2.5 MB.
+- Poster: AVIF/WebP/JPEG, maximum 120 KB.
+- Source, author and licence URL are mandatory.
+- The browser checks duration and dimensions before upload; the settings API checks the stored files, extensions and byte budgets before activation.
+
+The public background endpoint returns only enabled asset paths. A single shared fixed stage selects the current section, loads after the window load event, pauses while hidden or outside the viewport, respects reduced motion and Save-Data/slow connections, and uses at most two video decoders during a 500 ms loop crossfade. The poster remains behind the video as the fallback. Press & Media deliberately has no full-bleed video.
+
+**Important:** no ocean footage is currently included or enabled in this repository. The clip inventory is intentionally empty until properly licensed assets are actually downloaded, checked and uploaded. Do not claim that the ocean video system is live before those assets are present and tested on mobile.
