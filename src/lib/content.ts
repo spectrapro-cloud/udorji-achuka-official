@@ -3,7 +3,8 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
 export type Release = { id:string; title:string; type:'Album'|'EP'|'Single'|'Feature'; date?:string; description?:string; artwork?:string; audio?:string; platform?:string; tracks?:string[]; credits?:string };
-export type NewsArticle={id:string;title:string;summary:string;body:string;category:string;date:string;status:'draft'|'published'};\nexport type Video = { id:string; title:string; description?:string; youtubeId:string; thumbnail?:string };
+export type NewsArticle={id:string;title:string;summary:string;body:string;category:string;date:string;status:'draft'|'published'};
+export type Video = { id:string; title:string; description?:string; youtubeId:string; thumbnail?:string };
 export type Event = { id:string; title:string; date:string; location:string; details?:string; link?:string };
 export type GalleryItem = { id:string; src:string; title:string; category:'Portraits'|'Behind the scenes'|'Cultural moments'|'Events' };
 export type Content = { biography:string; biographyMore:string; heroNote:string; releases:Release[]; videos:Video[]; events:Event[]; news:NewsArticle[]; gallery:GalleryItem[]; socials:{label:string;url:string}[] };
