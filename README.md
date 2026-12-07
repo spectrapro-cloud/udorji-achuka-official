@@ -29,7 +29,7 @@ npm run start
 npm test # while the site runs on port 3000
 ```
 
-The E2E tests use Playwright Chromium and require browser binaries (`npx playwright install chromium`). Tests submit *synthetic* booking enquiries: remove those from `data/enquiries.json` after testing if not needed.
+The E2E tests use Playwright Chromium and require browser binaries (`npx playwright install chromium`). Tests submit *synthetic* booking enquiries: remove those from `DATA_DIR/enquiries.json` after testing if not needed.
 
 ## Configure owner access
 
@@ -43,7 +43,7 @@ node scripts/hash-password.mjs
 It prompts for a password of at least 14 characters and prints `ADMIN_PASSWORD_HASH=salt:hash`. Set it in your deployment environment. **Never commit secrets or put a real password in a URL.**
 
 3. Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin, with no trailing slash, **at build time** (and at runtime for the sitemap). Example: `https://your-verified-domain.example`. No domain has been supplied yet.
-4. Serve behind HTTPS and configure periodic backups of `data/`. Grant the server write access to it. The admin cookie is Secure in production, so HTTP on a remote host is unsuitable for login.
+4. Serve behind HTTPS and configure periodic backups of the directory selected by `DATA_DIR` (or `data/` when unset). Grant the server write access to it. The admin cookie is Secure in production, so HTTP on a remote host is unsuitable for login.
 
 ## Deployment / storage
 
@@ -64,7 +64,8 @@ For the mounted volume, ensure the container's `node` user can write to it. Plac
 - Approved songs/albums, real audio files, cover art, release dates and platform links. The supplied **NMOR NA KESU** artwork is shown as client-supplied art, not as a playable release.
 - Approved official video URLs or 11-character YouTube IDs, and any confirmed event information.
 - Verified management contact details / social URLs if those should be published. The booking inbox works without publishing an address; the owner must monitor it.
-- Licensed ocean video assets and poster frames for the living-water background system; the current source branch does not yet include a verified footage file.\n- Final canonical domain and a real admin email/password hash/secret. Explicit approval for hosting and any third-party costs.
+- Licensed ocean video assets and poster frames for the living-water background system; the current source branch does not yet include a verified footage file.
+- Final canonical domain and a real admin email/password hash/secret. Explicit approval for hosting and any third-party costs.
 - Confirmation of photo usage rights and any precise heritage-event captions. Supplied cultural photos are captioned descriptively rather than assigned unverified customs.
 
 ## Geography note
