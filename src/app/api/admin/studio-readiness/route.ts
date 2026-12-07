@@ -21,7 +21,7 @@ export async function GET() {
 
   return NextResponse.json({
     checks,
-    publishing: { adaptersImplemented: true, scheduledWorkerImplemented: false, platforms: { facebook: true, instagram: true, youtube: true, tiktok: true }, detail: 'Facebook Page text/photo/video, Instagram image/Reel, YouTube video upload and TikTok direct video publishing adapters are implemented. Live delivery still depends on valid tokens, platform permissions and TikTok app audit. Automatic scheduled publishing worker remains pending.' },
+    publishing: { adaptersImplemented: true, scheduledWorkerImplemented: true, platforms: { facebook: true, instagram: true, youtube: true, tiktok: true }, detail: 'Facebook Page text/photo/video, Instagram image/Reel, YouTube video upload and TikTok direct video publishing adapters are implemented. Live delivery still depends on valid tokens, platform permissions and TikTok app audit. Facebook, Instagram and YouTube scheduled campaigns are processed by a protected GitHub Actions cron every five minutes after CRON_SECRET and repository secrets are configured. TikTok remains manual because privacy and interaction settings require creator approval.' },
     checkedAt: new Date().toISOString(),
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
