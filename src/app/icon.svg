@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Udorji Achuka">
-  <rect width="32" height="32" fill="#090a0a"/>
-  <g transform="rotate(45 16 16)">
-    <rect x="6.4" y="6.4" width="19.2" height="19.2" fill="#101111" stroke="#c59b5b" stroke-width="1.5"/>
-    <rect x="9.6" y="9.6" width="12.8" height="12.8" fill="none" stroke="#e8c891" stroke-opacity=".5" stroke-width=".9"/>
-  </g>
-  <text x="16" y="21.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#e8c891">U</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ezenwanta monogram">
+<rect width="64" height="64" rx="14" fill="#052A45"/>
+<circle cx="32" cy="29" r="25" fill="none" stroke="#C6A75F" stroke-width="1.2"/>
+<path d="M18 17v20c0 7 4 11 10 11s10-4 10-11V17M37 17h12M37 17v31h12M37 32h10" fill="none" stroke="#C6A75F" stroke-width="3" stroke-linecap="square"/>
+<path d="M10 55c7-3 12-3 19 0s12 3 19 0 9-2 12-1" fill="none" stroke="#C6A75F" stroke-width="1"/>
 </svg>
