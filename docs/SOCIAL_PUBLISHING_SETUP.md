@@ -65,3 +65,16 @@ node -e "const {randomBytes,scryptSync}=require('node:crypto'); const password=p
 ```
 
 Use a password manager to create and store a long unique password. Remove the example password from your shell history if your terminal records commands. Save the resulting hash—not the plaintext password—in Render. The application uses an HTTP-only, SameSite=Strict, eight-hour signed session cookie and verifies the password with timing-safe comparison. Admin routes remain inaccessible until these variables are configured.
+
+
+## Scheduled campaign runner
+
+The repository includes `.github/workflows/scheduled-social-publishing.yml` and the protected `POST /api/cron/social-publish` endpoint. After merging the workflow to the default branch, configure these secrets:
+
+- **Render environment:** `CRON_SECRET` — generate a long random secret.
+- **GitHub repository secret:** `CRON_SECRET` — the exact same value.
+- **GitHub repository secret:** `SOCIAL_CRON_URL` — the deployed HTTPS site origin, e.g. `https://your-service.onrender.com` (no trailing slash required).
+
+The GitHub-hosted workflow checks for due promotions every five minutes. It is idempotent per promotion/channel, skips disconnected or expired Meta accounts, and records attempts in `social_publish_jobs`. Facebook, Instagram and YouTube are eligible for automatic delivery. TikTok is intentionally left for a management-approved manual publish because the creator must select privacy and interaction permissions for each upload. The scheduler does not confirm bookings or invent missing media.
+
+The workflow does not create a paid Render worker. It depends on GitHub Actions, the existing Supabase promotion store, valid provider authorisations and the shared cron secret. It remains inactive until those secrets are configured and the workflow is on the default branch.
