@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import './promax-foundation.css';
+import './promax-site.css';
 import {siteUrl} from '@/lib/site';
 import {getSiteSettings} from '@/lib/site-settings';
 import OceanStage from '@/components/OceanStage';
