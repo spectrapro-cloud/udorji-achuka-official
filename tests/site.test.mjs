@@ -10,7 +10,7 @@ test('new editorial homepage renders the approved identity and managed portrait'
  const page=await (await getBrowser()).newPage({viewport:{width:1280,height:800}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base);
- const identity=await page.locator('.pm-wordmark').innerText();
+ const identity=await page.locator('.pm-header .pm-wordmark').innerText();
  assert.ok(identity.includes('PRINCE')&&identity.includes('Udorji Achuka')&&identity.includes('EZENWANTA'));
  assert.ok((await page.locator('.pm-hero-copy>p').innerText()).includes('A sound rooted in home'));
  assert.ok(await page.getByRole('link',{name:/BOOK THE ARTIST/i}).count()>0);
