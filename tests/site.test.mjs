@@ -59,10 +59,10 @@ test('site background manifest is public but disabled by default and admin setti
 test('general contact form stores a validated private message',async()=>{const page=await (await getBrowser()).newPage();await page.goto(base+'/contact');await page.locator('[name=name]').fill('Contact Test');await page.locator('[name=email]').fill('contact@example.org');await page.locator('[name=subject]').fill('General website enquiry');await page.locator('[name=message]').fill('This is a valid automated general contact message.');await page.getByRole('button',{name:/SEND MESSAGE/}).click();await page.getByRole('status').getByText(/sent to the private management inbox/i).waitFor();const bad=await fetch(base+'/api/contact',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({name:'A',email:'invalid',subject:'x',message:'short'})});assert.equal(bad.status,400);const csrf=await fetch(base+'/api/contact',{method:'POST',headers:{origin:'https://evil.example','content-type':'application/json'},body:'{}'});assert.equal(csrf.status,403);await page.close();});
 test('press kit endpoint returns a valid ZIP download',async()=>{const response=await fetch(base+'/api/press-kit');assert.equal(response.status,200);assert.match(response.headers.get('content-type')||'',/application\/zip/);const bytes=Buffer.from(await response.arrayBuffer());assert.equal(bytes[0],0x50);assert.equal(bytes[1],0x4b);});
 test('admin and social publishing APIs remain protected before owner credentials are configured',async()=>{
- const [content,promotions,upload,readiness,aiAssist,publishHistory,publish,tiktokInfo,tiktokStatus]=await Promise.all([
+ const [content,promotions,upload,mediaUpload,readiness,aiAssist,publishHistory,publish,tiktokInfo,tiktokStatus]=await Promise.all([
   fetch(base+'/api/admin/content'),
   fetch(base+'/api/admin/promotions'),
-  fetch(base+'/api/admin/promotion-upload',{method:'POST'}),
+  fetch(base+'/api/admin/promotion-upload',{method:'POST'}),\n  fetch(base+'/api/admin/upload',{method:'POST'}),
   fetch(base+'/api/admin/studio-readiness'),
   fetch(base+'/api/admin/ai/promotion-assist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({title:'Test release',kind:'music',targets:['facebook']})}),
   fetch(base+'/api/admin/publish-history'),
@@ -72,7 +72,7 @@ test('admin and social publishing APIs remain protected before owner credentials
  ]);
  assert.equal(content.status,401);
  assert.equal(promotions.status,401);
- assert.equal(upload.status,401);
+ assert.equal(upload.status,401);\n assert.equal(mediaUpload.status,401);
  assert.equal(readiness.status,401);
  assert.equal(aiAssist.status,401);
  assert.equal(publishHistory.status,401);
