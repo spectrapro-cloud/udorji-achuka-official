@@ -1,12 +1,13 @@
 name: Cinematic homepage verification
 on:
   push:
-    branches: [cinematic-homepage-upgrade]
+    branches: [cinematic-homepage-upgrade, feat/pro-max-deep-ocean-rebuild]
   pull_request:
     branches: [main]
     paths:
       - 'src/**'
       - 'tests/cinematic-homepage.test.mjs'
+      - 'tests/site.test.mjs'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/cinematic-ci.yml'
@@ -42,7 +43,7 @@ jobs:
           cat /tmp/udorji-next.log
           exit 1
       - name: Run cinematic browser tests
-        run: node --test tests/cinematic-homepage.test.mjs
+        run: npm test
       - name: Print server log on failure
         if: failure()
         run: cat /tmp/udorji-next.log || true
