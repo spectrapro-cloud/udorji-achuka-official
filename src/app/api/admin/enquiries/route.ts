@@ -20,7 +20,7 @@ export async function PATCH(req:Request){
  const id=typeof body.id==='string'?body.id:'';
  if(!id||id.length>80)return NextResponse.json({error:'A valid enquiry ID is required.'},{status:400});
  const patch:Partial<Pick<import('@/lib/booking').Enquiry,'status'|'notes'|'assignedTo'>>={};
- if(body.status!==undefined){if(typeof body.status!=='string'||!statuses.includes(body.status as EnquiryStatus))return NextResponse.json({error:'Invalid enquiry status.'},{status:400});patch.status=body.status}
+ if(body.status!==undefined){if(typeof body.status!=='string'||!statuses.includes(body.status as EnquiryStatus))return NextResponse.json({error:'Invalid enquiry status.'},{status:400});patch.status=body.status as EnquiryStatus}
  if(body.notes!==undefined){if(typeof body.notes!=='string'||body.notes.length>4000)return NextResponse.json({error:'Notes must be 4,000 characters or fewer.'},{status:400});patch.notes=body.notes.trim()}
  if(body.assignedTo!==undefined){if(typeof body.assignedTo!=='string'||body.assignedTo.length>120)return NextResponse.json({error:'Assignee must be 120 characters or fewer.'},{status:400});patch.assignedTo=body.assignedTo.trim()}
  if(!Object.keys(patch).length)return NextResponse.json({error:'No valid changes supplied.'},{status:400});
