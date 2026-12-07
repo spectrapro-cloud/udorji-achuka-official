@@ -216,3 +216,14 @@ html[data-reduce-motion="true"] .title-sequence{display:none!important}
 .portrait-nameplate{background:rgba(5,42,69,.88)!important;box-shadow:0 10px 35px rgba(5,42,69,.3)!important}
 .cinematic-carousel{background:linear-gradient(115deg,rgba(5,42,69,.92),rgba(10,53,86,.78))!important;box-shadow:0 0 0 1px rgba(255,255,255,.025),0 20px 65px rgba(5,42,69,.42),0 0 45px rgba(42,127,168,.17)!important}
 .promotion-card{box-shadow:0 18px 55px rgba(5,42,69,.16)!important}
+
+/* Events archive is distinct from upcoming appearances */
+.events-archive{margin-top:34px;padding-top:24px;border-top:1px solid var(--wet-sand)}
+.events-archive h3{font:clamp(1.5rem,2.5vw,2.1rem) Georgia,serif;color:var(--ink);margin-bottom:16px}
+.events-archive>p{font-size:12px;line-height:1.7;color:var(--ink-soft)}
+.event-archive-row{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--wet-sand)}
+.event-archive-row time{font-size:10px;letter-spacing:.08em;color:var(--antique-bronze)}
+.event-archive-row>div{display:grid;gap:5px}
+.event-archive-row strong{font-size:13px;color:var(--ink)}
+.event-archive-row span{font-size:11px;color:var(--ink-soft)}
+.event-archive-row a{color:var(--antique-bronze)}
