@@ -102,3 +102,17 @@ The private **Backgrounds & Video** module manages independent clips for Home, A
 The public background endpoint returns only enabled asset paths. A single shared fixed stage selects the current section, loads after the window load event, pauses while hidden or outside the viewport, respects reduced motion and Save-Data/slow connections, and uses at most two video decoders during a 500 ms loop crossfade. The poster remains behind the video as the fallback. Press & Media deliberately has no full-bleed video.
 
 **Important:** no ocean footage is currently included or enabled in this repository. The clip inventory is intentionally empty until properly licensed assets are actually downloaded, checked and uploaded. Do not claim that the ocean video system is live before those assets are present and tested on mobile.
+
+
+## Private artist management modules
+
+The private dashboard now exposes the 14 management areas named in the master brief: Overview, Artist Profile, Music Management, Releases, Videos, Photography & Gallery, News & Announcements, Events, Booking Inquiries, Press & Media, Social Connections, Website Appearance, Backgrounds & Video, and SEO Management.
+
+- **Artist Profile** manages the supplied hero portrait and approved Origin & Heritage copy.
+- **Music Management** stores individual tracks, artwork, recording credits, queue order and publication state. Only published tracks with a valid uploaded audio file enter the public player.
+- **Press & Media** derives short/medium/long bio variants by removing complete paragraphs from the approved source copy. Variants start unapproved; only explicitly approved variants enter the ZIP. Approved quotes, fact sheet, media contact and logo are included when supplied.
+- **Social Connections** separates configured provider credentials, stored account connections and unverified live publishing. It does not call a stored token proof of successful delivery.
+- **SEO Management** applies page-specific titles, descriptions, canonical URLs and Open Graph images. The homepage settings are applied by the root metadata generator.
+- **Website Appearance** permits only the approved palette, surface and type scale options.
+
+The global audio provider survives client-side page navigation and provides previous/next, shuffle, repeat, seek and volume controls. Uploaded media endpoints support HTTP byte ranges so browser seeking can work without downloading the entire file first.
