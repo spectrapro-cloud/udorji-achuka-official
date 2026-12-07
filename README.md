@@ -4,10 +4,10 @@ Official Ukwuani traditional music artist website. Next.js 15, React 19, TypeScr
 
 ## Current state
 
-- Public routes: `/`, `/biography`, `/music`, `/videos`, `/heritage`, `/gallery`, `/events`, `/contact`.
-- Admin routes: `/admin/login`, `/admin`. Password login, signed HttpOnly session cookies, authorized editing, uploads and private booking inbox. No admin account exists by default.
+- Public routes: `/`, `/biography`, `/music`, `/releases`, `/videos`, `/heritage`, `/gallery`, `/events`, `/news`, `/news/[id]`, `/press`, `/booking`, `/contact`.
+- Admin routes: `/admin/login`, `/admin`, `/admin/studio`. Password login, signed HttpOnly session cookies, authorized editing, verified release catalogue management, video/gallery/event management, editorial news drafts and publishing, and a private booking inbox with status pipeline, assignment, notes and CSV export. No admin account exists by default.
 - Client-supplied imagery is in `public/images/`. Text-bearing margins and an embedded inset were cropped on selected images. The album-cover title remains because it is artwork, not a watermark. The original hero photo was never edited.
-- Booking form makes a real POST to `/api/booking`, validates input on the server, checks Origin, uses a honeypot and per-IP throttling, and stores private enquiries in `data/enquiries.json`. It does **not** send an email or automatically confirm a booking.
+- Booking form makes a real POST to `/api/booking`, validates input on the server, checks Origin, uses a honeypot and per-IP throttling, and stores private enquiries in `DATA_DIR/enquiries.json` (defaults to `data/enquiries.json`). It does **not** send an email or automatically confirm a booking.
 - Audio player is connected to real audio files only after uploads through admin. Without approved audio, the public site clearly says the listening room is being prepared. Videos and events are similarly unpublished until supplied.
 - Approved event records automatically stop displaying after their event date.
 - SEO metadata, Open Graph, Person JSON-LD, `robots.txt` and conditional sitemap. Canonical domain and sitemap require a production URL.
@@ -47,7 +47,7 @@ It prompts for a password of at least 14 characters and prints `ADMIN_PASSWORD_H
 
 ## Deployment / storage
 
-Self-host a **single Node.js instance** with a persistent writable `data/` directory or volume. Admin uploads are stored under `data/uploads/` and served through `/uploads/[name]`. The JSON persistence and in-memory per-IP throttling are intentionally designed for one instance; they are **not** a clustered or serverless database. Do not deploy to an ephemeral serverless filesystem or multiple replicas unchanged. For that architecture, replace JSON storage with a proper transactional database and object store **only after approval**. No paid services were provisioned here.
+Self-host a **single Node.js instance** with a persistent writable directory. `DATA_DIR` optionally points content, enquiry and upload storage to that directory; when unset it defaults to `data/`. Admin uploads are stored under `DATA_DIR/uploads/` and served through `/uploads/[name]`. The JSON persistence and in-memory per-IP throttling are intentionally designed for one instance; they are **not** a clustered or serverless database. Do not deploy to an ephemeral serverless filesystem or multiple replicas unchanged. For that architecture, replace JSON storage with a proper transactional database and object store **only after approval**. No paid services were provisioned here.
 
 Optional Docker build, once a verified domain is available:
 
@@ -64,7 +64,7 @@ For the mounted volume, ensure the container's `node` user can write to it. Plac
 - Approved songs/albums, real audio files, cover art, release dates and platform links. The supplied **NMOR NA KESU** artwork is shown as client-supplied art, not as a playable release.
 - Approved official video URLs or 11-character YouTube IDs, and any confirmed event information.
 - Verified management contact details / social URLs if those should be published. The booking inbox works without publishing an address; the owner must monitor it.
-- Final canonical domain and a real admin email/password hash/secret. Explicit approval for hosting and any third-party costs.
+- Licensed ocean video assets and poster frames for the living-water background system; the current source branch does not yet include a verified footage file.\n- Final canonical domain and a real admin email/password hash/secret. Explicit approval for hosting and any third-party costs.
 - Confirmation of photo usage rights and any precise heritage-event captions. Supplied cultural photos are captioned descriptively rather than assigned unverified customs.
 
 ## Geography note
