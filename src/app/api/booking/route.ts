@@ -9,9 +9,9 @@ export async function POST(req:Request){
  if(record.count>6)return NextResponse.json({error:'Too many requests. Please try again later.'},{status:429});
  let body:Record<string,unknown>;try {body=await req.json();}catch{return NextResponse.json({error:'Invalid request.'},{status:400});}
  if(body.website)return NextResponse.json({ok:true}); // honeypot: no record
- const fields=['name','email','phone','eventType','eventDate','location','message'] as const;
+ const fields=['name','email','phone','eventType','eventDate','eventTime','location','message'] as const;
  const item=Object.fromEntries(fields.map(k=>[k,typeof body[k]==='string'?body[k].trim():''])) as Record<(typeof fields)[number],string>;
  if(!item.name||item.name.length>120||!item.email||item.email.length>254||!item.phone||item.phone.length>50||!item.eventType||item.eventType.length>80||!item.eventDate||!item.location||item.location.length>180||!item.message||item.message.length>3000||item.message.length<10) return NextResponse.json({error:'Please complete all fields; your message must be at least 10 characters.'},{status:400});
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.email)||!/^[+\d\s().-]{7,50}$/.test(item.phone)||!/^\d{4}-\d{2}-\d{2}$/.test(item.eventDate)||Number.isNaN(Date.parse(item.eventDate)))return NextResponse.json({error:'Please check your email, phone and event date.'},{status:400});
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.email)||!/^[+\d\s().-]{7,50}$/.test(item.phone)||!/^\d{4}-\d{2}-\d{2}$/.test(item.eventDate)||Number.isNaN(Date.parse(item.eventDate))||(item.eventTime&&!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(item.eventTime)))return NextResponse.json({error:'Please check your email, phone and event date.'},{status:400});
  try {await addEnquiry(item);return NextResponse.json({ok:true,message:'Your enquiry was received. Our team will review it.'});}catch{ return NextResponse.json({error:'We could not save your enquiry. Please try again later.'},{status:503});}
 }
