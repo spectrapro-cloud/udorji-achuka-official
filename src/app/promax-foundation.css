@@ -247,3 +247,12 @@ html[data-reduce-motion="true"] .title-sequence{display:none!important}
 .artist-name-lockup span:last-child{letter-spacing:.34em}
 .press-name-lockup{margin:0 0 22px}
 @media(max-width:480px){.brand-words strong{font-size:13px!important}.page-banner-brand strong{font-size:17px}.cinematic-wordmark{gap:5px}}
+
+/* Public general-contact form and private inbox */
+.contact-form{display:grid;gap:18px}
+.contact-form>label{display:grid;gap:8px;color:var(--ink);font-size:12px}
+.contact-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.form-feedback{font-size:12px;line-height:1.6;color:var(--ink-soft);padding:10px 0}
+.contact-inbox-row{padding:18px 0;border-top:1px solid var(--wet-sand)}
+.contact-inbox-row h3{font:20px Georgia,serif;color:var(--ink)}
+.contact-inbox-row p{font-size:13px;line-height:1.7;color:var(--ink-soft)}
