@@ -182,3 +182,24 @@ html[data-reduce-motion=true] .pm-portrait-frame img{animation:none}
 .pm-video-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--deep-ocean)}
 
 .pm-press{background:var(--warm-ivory)}
+
+.pm-carousel-dots{position:absolute;right:18px;bottom:-28px;display:flex;gap:9px;align-items:center}
+.pm-carousel-dots button{width:7px;height:7px;padding:0;border:1px solid var(--champagne);border-radius:50%;background:transparent}
+.pm-carousel-dots button[aria-pressed=true]{width:24px;border-radius:8px;background:var(--champagne)}
+.pm-latest-play{display:inline-flex;align-items:center;gap:8px;margin:12px 14px 0 0;padding:0;border:0;background:transparent;color:var(--antique-bronze);font:600 9px var(--font-manrope),Inter,Arial,sans-serif;letter-spacing:.14em}
+.pm-music-filters{display:flex;gap:8px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid var(--wet-sand)}
+.pm-music-filters button{min-height:44px;padding:0 13px;border:1px solid var(--wet-sand);background:transparent;color:var(--ink-soft);font:600 9px var(--font-manrope),Inter,Arial,sans-serif;letter-spacing:.12em}
+.pm-music-filters button.active{background:var(--deep-ocean);border-color:var(--deep-ocean);color:var(--warm-ivory)}
+.pm-home-featured-video{position:relative;aspect-ratio:16/9;margin:15px 0;background:var(--deep-ocean);overflow:hidden}
+.pm-home-featured-video iframe,.pm-home-featured-video video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+.pm-hero-name span:first-child{animation:pm-name-reveal .65s cubic-bezier(.22,1,.36,1) .12s both}
+.pm-hero-name h1{animation:pm-name-reveal .75s cubic-bezier(.22,1,.36,1) .24s both;text-wrap:balance}
+.pm-hero-name span:last-child{animation:pm-name-reveal .65s cubic-bezier(.22,1,.36,1) .36s both}
+.pm-portrait-frame{clip-path:inset(0 0 0 0);animation:pm-portrait-mask 1.2s cubic-bezier(.22,1,.36,1) .25s both}
+.pm-portrait-frame img{animation:pm-portrait-enter .65s ease both,pm-kenburns 7s ease-in-out both}
+.pm-scroll-cue{animation:pm-name-reveal .6s ease 1.6s both}
+@keyframes pm-name-reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pm-portrait-mask{from{clip-path:inset(8% 0 8% 0)}to{clip-path:inset(0)}}
+@keyframes pm-kenburns{from{transform:scale(1)}to{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.pm-hero-name span,.pm-hero-name h1,.pm-portrait-frame,.pm-portrait-frame img,.pm-scroll-cue{animation:none!important}}
+html[data-reduce-motion=true] .pm-hero-name span,html[data-reduce-motion=true] .pm-hero-name h1,html[data-reduce-motion=true] .pm-portrait-frame,html[data-reduce-motion=true] .pm-portrait-frame img,html[data-reduce-motion=true] .pm-scroll-cue{animation:none!important}
