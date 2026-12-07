@@ -1,3 +1,3 @@
-import {getContent} from '@/lib/content';import {Site} from '@/components/Site';
+import {getContent} from '@/lib/content';import {ProMaxSite} from '@/components/ProMaxSite';
 export const dynamic='force-dynamic';
-export default async function Home(){return <Site content={await getContent()} page="home"/>}
+export default async function Home(){return <ProMaxSite content={await getContent()} page="home"/>}

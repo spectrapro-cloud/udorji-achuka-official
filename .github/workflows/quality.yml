@@ -3,9 +3,12 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: ['**']
+    branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: production-quality-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest

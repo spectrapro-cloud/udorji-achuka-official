@@ -4,10 +4,10 @@ Official Ukwuani traditional music artist website. Next.js 15, React 19, TypeScr
 
 ## Current state
 
-- Public routes: `/`, `/biography`, `/music`, `/videos`, `/heritage`, `/gallery`, `/events`, `/contact`.
-- Admin routes: `/admin/login`, `/admin`. Password login, signed HttpOnly session cookies, authorized editing, uploads and private booking inbox. No admin account exists by default.
+- Public routes: `/`, `/biography`, `/music`, `/releases`, `/videos`, `/heritage`, `/gallery`, `/events`, `/news`, `/news/[id]`, `/press`, `/booking`, `/contact`.
+- Admin routes: `/admin/login`, `/admin`, `/admin/studio`. Password login, signed HttpOnly session cookies, authorized editing, verified release catalogue management, video/gallery/event management, editorial news drafts and publishing, and a private booking inbox with status pipeline, assignment, notes and CSV export, plus a separate general-contact inbox. No admin account exists by default.
 - Client-supplied imagery is in `public/images/`. Text-bearing margins and an embedded inset were cropped on selected images. The album-cover title remains because it is artwork, not a watermark. The original hero photo was never edited.
-- Booking form makes a real POST to `/api/booking`, validates input on the server, checks Origin, uses a honeypot and per-IP throttling, and stores private enquiries in `data/enquiries.json`. It does **not** send an email or automatically confirm a booking.
+- Booking form makes a real POST to `/api/booking`, validates input on the server, checks Origin, uses a honeypot and per-IP throttling, and stores private enquiries in `DATA_DIR/enquiries.json` (defaults to `data/enquiries.json`). The separate Contact form stores general messages in `DATA_DIR/contacts.json` with validation, a honeypot and per-IP throttling. Neither workflow sends email automatically or confirms a booking.
 - Audio player is connected to real audio files only after uploads through admin. Without approved audio, the public site clearly says the listening room is being prepared. Videos and events are similarly unpublished until supplied.
 - Approved event records automatically stop displaying after their event date.
 - SEO metadata, Open Graph, Person JSON-LD, `robots.txt` and conditional sitemap. Canonical domain and sitemap require a production URL.
@@ -29,7 +29,7 @@ npm run start
 npm test # while the site runs on port 3000
 ```
 
-The E2E tests use Playwright Chromium and require browser binaries (`npx playwright install chromium`). Tests submit *synthetic* booking enquiries: remove those from `data/enquiries.json` after testing if not needed.
+The E2E tests use Playwright Chromium and require browser binaries (`npx playwright install chromium`). Tests submit *synthetic* booking enquiries: remove those from `DATA_DIR/enquiries.json` after testing if not needed.
 
 ## Configure owner access
 
@@ -43,11 +43,11 @@ node scripts/hash-password.mjs
 It prompts for a password of at least 14 characters and prints `ADMIN_PASSWORD_HASH=salt:hash`. Set it in your deployment environment. **Never commit secrets or put a real password in a URL.**
 
 3. Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin, with no trailing slash, **at build time** (and at runtime for the sitemap). Example: `https://your-verified-domain.example`. No domain has been supplied yet.
-4. Serve behind HTTPS and configure periodic backups of `data/`. Grant the server write access to it. The admin cookie is Secure in production, so HTTP on a remote host is unsuitable for login.
+4. Serve behind HTTPS and configure periodic backups of the directory selected by `DATA_DIR` (or `data/` when unset). Grant the server write access to it. The admin cookie is Secure in production, so HTTP on a remote host is unsuitable for login.
 
 ## Deployment / storage
 
-Self-host a **single Node.js instance** with a persistent writable `data/` directory or volume. Admin uploads are stored under `data/uploads/` and served through `/uploads/[name]`. The JSON persistence and in-memory per-IP throttling are intentionally designed for one instance; they are **not** a clustered or serverless database. Do not deploy to an ephemeral serverless filesystem or multiple replicas unchanged. For that architecture, replace JSON storage with a proper transactional database and object store **only after approval**. No paid services were provisioned here.
+Self-host a **single Node.js instance** with a persistent writable directory. `DATA_DIR` optionally points content, enquiry and upload storage to that directory; when unset it defaults to `data/`. Admin uploads are stored under `DATA_DIR/uploads/` and served through `/uploads/[name]`. The JSON persistence and in-memory per-IP throttling are intentionally designed for one instance; they are **not** a clustered or serverless database. Do not deploy to an ephemeral serverless filesystem or multiple replicas unchanged. For that architecture, replace JSON storage with a proper transactional database and object store **only after approval**. No paid services were provisioned here.
 
 Optional Docker build, once a verified domain is available:
 
@@ -64,6 +64,7 @@ For the mounted volume, ensure the container's `node` user can write to it. Plac
 - Approved songs/albums, real audio files, cover art, release dates and platform links. The supplied **NMOR NA KESU** artwork is shown as client-supplied art, not as a playable release.
 - Approved official video URLs or 11-character YouTube IDs, and any confirmed event information.
 - Verified management contact details / social URLs if those should be published. The booking inbox works without publishing an address; the owner must monitor it.
+- Licensed ocean video assets and poster frames for the living-water background system; the current source branch does not yet include a verified footage file.
 - Final canonical domain and a real admin email/password hash/secret. Explicit approval for hosting and any third-party costs.
 - Confirmation of photo usage rights and any precise heritage-event captions. Supplied cultural photos are captioned descriptively rather than assigned unverified customs.
 
@@ -86,3 +87,32 @@ The private administrator workspace includes a Social Promotion Studio at `/admi
 Social platform publishing is deliberately marked as not connected until the artist or authorised manager completes each platform's official OAuth and developer approval flow. The current scheduled state is a reminder/queue entry, not an automatic publisher. Music-store delivery to Spotify, YouTube Music, Audiomack and Boomplay requires a separate distributor workflow.
 
 To activate administrator access, configure `SESSION_SECRET`, `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH` in Render. Never commit those values to the repository.
+
+
+## Deep Ocean background pipeline
+
+The private **Backgrounds & Video** module manages independent clips for Home, About, Music, Releases, Videos, Gallery, Events, News, Booking and Contact. A section remains on its deep-ocean/poster fallback until an administrator enables a complete, licensed asset set. Activation validates:
+
+- Desktop H.264/WebM rendition: 1080p, 10–20 seconds, maximum 6 MB.
+- Mobile rendition: 720p, 10–20 seconds, maximum 2.5 MB.
+- Poster: AVIF/WebP/JPEG, maximum 120 KB.
+- Source, author and licence URL are mandatory.
+- The browser checks duration and dimensions before upload; the settings API checks the stored files, extensions and byte budgets before activation.
+
+The public background endpoint returns only enabled asset paths. A single shared fixed stage selects the current section, loads after the window load event, pauses while hidden or outside the viewport, respects reduced motion and Save-Data/slow connections, and uses at most two video decoders during a 500 ms loop crossfade. The poster remains behind the video as the fallback. Press & Media deliberately has no full-bleed video.
+
+**Important:** no ocean footage is currently included or enabled in this repository. The clip inventory is intentionally empty until properly licensed assets are actually downloaded, checked and uploaded. Do not claim that the ocean video system is live before those assets are present and tested on mobile.
+
+
+## Private artist management modules
+
+The private dashboard now exposes the 14 management areas named in the master brief: Overview, Artist Profile, Music Management, Releases, Videos, Photography & Gallery, News & Announcements, Events, Booking Inquiries, Press & Media, Social Connections, Website Appearance, Backgrounds & Video, and SEO Management.
+
+- **Artist Profile** manages the supplied hero portrait and approved Origin & Heritage copy.
+- **Music Management** stores individual tracks, artwork, recording credits, queue order and publication state. Only published tracks with a valid uploaded audio file enter the public player.
+- **Press & Media** derives short/medium/long bio variants by removing complete paragraphs from the approved source copy. Variants start unapproved; only explicitly approved variants enter the ZIP. Approved quotes, fact sheet, media contact and logo are included when supplied.
+- **Social Connections** separates configured provider credentials, stored account connections and unverified live publishing. It does not call a stored token proof of successful delivery.
+- **SEO Management** applies page-specific titles, descriptions, canonical URLs and Open Graph images. The homepage settings are applied by the root metadata generator.
+- **Website Appearance** permits only the approved palette, surface and type scale options.
+
+The global audio provider survives client-side page navigation and provides previous/next, shuffle, repeat, seek and volume controls. Uploaded media endpoints support HTTP byte ranges so browser seeking can work without downloading the entire file first.

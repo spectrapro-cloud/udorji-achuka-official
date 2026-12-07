@@ -1,0 +1,18 @@
+import {NextResponse} from 'next/server';
+import {promises as fs} from 'node:fs';
+import path from 'node:path';
+import {isAdmin,sameOrigin} from '@/lib/auth';
+import {getSiteSettings,saveSiteSettings,backgroundSections,type SiteSettings} from '@/lib/site-settings';
+import {safeUrl} from '@/lib/content';
+export const runtime='nodejs';export const dynamic='force-dynamic';
+const pages=['home','about','music','releases','videos','gallery','events','news','press','booking','contact'];
+const pathOk=(value:unknown)=>typeof value==='string'&&(value===''||(value.startsWith('/uploads/')||value.startsWith('/images/'))&&!value.includes('..'));
+const short=(value:unknown,max:number)=>typeof value==='string'&&value.length<=max;
+export async function GET(){if(!await isAdmin())return NextResponse.json({error:'Unauthorized'},{status:401});return NextResponse.json(await getSiteSettings(),{headers:{'Cache-Control':'no-store'}});}
+export async function PUT(req:Request){if(!sameOrigin(req)||!await isAdmin())return NextResponse.json({error:'Unauthorized'},{status:401});let value:SiteSettings;try{value=await req.json()}catch{return NextResponse.json({error:'Invalid JSON'},{status:400})}
+ if(!value||!value.backgrounds||!value.appearance||!value.seo)return NextResponse.json({error:'Incomplete settings.'},{status:400});
+ for(const section of backgroundSections){const clip=value.backgrounds[section];if(!clip||!pathOk(clip.desktop)||!pathOk(clip.mobile)||!pathOk(clip.poster)||!short(clip.source,160)||!short(clip.author,160)||!short(clip.licenseUrl,500)||clip.loopMode!=='cross-dissolve'||typeof clip.enabled!=='boolean')return NextResponse.json({error:'Check each background asset and its licensing details.'},{status:400});if(clip.enabled&&(!clip.desktop||!clip.mobile||!clip.poster||!clip.source||!clip.author||!safeUrl(clip.licenseUrl)))return NextResponse.json({error:'A background cannot be enabled until desktop, mobile, poster and valid licensing URL are supplied.'},{status:400});if(clip.enabled){try{const root=path.join(process.env.DATA_DIR||path.join(process.cwd(),'data'),'uploads');const desktop=path.basename(clip.desktop.replace('/uploads/',''));const mobile=path.basename(clip.mobile.replace('/uploads/',''));const poster=path.basename(clip.poster.replace('/uploads/',''));const [d,m,p]=await Promise.all([fs.stat(path.join(root,desktop)),fs.stat(path.join(root,mobile)),fs.stat(path.join(root,poster))]);if(d.size>6*1024*1024||m.size>2.5*1024*1024||p.size>120*1024||! /\\.(mp4|webm)$/i.test(desktop)||! /\\.(mp4|webm)$/i.test(mobile)||! /\\.(avif|webp|jpe?g)$/i.test(poster))return NextResponse.json({error:'Background rendition files exceed the size budget or use unsupported formats.'},{status:400});}catch{return NextResponse.json({error:'One or more assigned background assets are missing from upload storage.'},{status:400});}}}
+ const a=value.appearance;if(!['warm-ivory','shell','architectural-white'].includes(a.surface)||!['champagne','seafoam','azure'].includes(a.accent)||!['compact','standard','editorial'].includes(a.fontScale)||typeof a.reduceMotionDefault!=='boolean')return NextResponse.json({error:'Appearance settings exceed the approved design system.'},{status:400});
+ for(const page of pages){const seo=value.seo[page];if(!seo||!short(seo.title,70)||!short(seo.description,180)||!pathOk(seo.ogImage)||!short(seo.canonical,500))return NextResponse.json({error:'Check SEO fields. Titles must be 70 characters or fewer and descriptions 180 or fewer.'},{status:400});}
+ try{await saveSiteSettings(value);return NextResponse.json({ok:true});}catch{return NextResponse.json({error:'Settings storage is unavailable. Configure DATA_DIR on persistent storage.'},{status:503});}
+}
