@@ -62,7 +62,8 @@ test('admin and social publishing APIs remain protected before owner credentials
  const [content,promotions,upload,mediaUpload,readiness,aiAssist,publishHistory,publish,tiktokInfo,tiktokStatus]=await Promise.all([
   fetch(base+'/api/admin/content'),
   fetch(base+'/api/admin/promotions'),
-  fetch(base+'/api/admin/promotion-upload',{method:'POST'}),\n  fetch(base+'/api/admin/upload',{method:'POST'}),
+  fetch(base+'/api/admin/promotion-upload',{method:'POST'}),
+  fetch(base+'/api/admin/upload',{method:'POST'}),
   fetch(base+'/api/admin/studio-readiness'),
   fetch(base+'/api/admin/ai/promotion-assist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({title:'Test release',kind:'music',targets:['facebook']})}),
   fetch(base+'/api/admin/publish-history'),
@@ -72,7 +73,8 @@ test('admin and social publishing APIs remain protected before owner credentials
  ]);
  assert.equal(content.status,401);
  assert.equal(promotions.status,401);
- assert.equal(upload.status,401);\n assert.equal(mediaUpload.status,401);
+ assert.equal(upload.status,401);
+ assert.equal(mediaUpload.status,401);
  assert.equal(readiness.status,401);
  assert.equal(aiAssist.status,401);
  assert.equal(publishHistory.status,401);
