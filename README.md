@@ -91,7 +91,7 @@ To activate administrator access, configure `SESSION_SECRET`, `ADMIN_EMAIL` and 
 
 ## Deep Ocean background pipeline
 
-The private **Backgrounds & Video** module manages independent clips for Home, About, Music, Releases, Videos, Gallery, Events, News, Booking and Contact. A section remains on its deep-ocean/poster fallback until an administrator enables a complete, licensed asset set. Activation validates:
+The private **Backgrounds & Video** module manages independent clips for Home, About, Music, Releases, Videos, Gallery, Events, News, Press, Booking and Contact. A section remains on its deep-ocean/poster fallback until an administrator enables a complete, licensed asset set. Activation validates:
 
 - Desktop H.264/WebM rendition: 1080p, 10–20 seconds, maximum 6 MB.
 - Mobile rendition: 720p, 10–20 seconds, maximum 2.5 MB.
