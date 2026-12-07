@@ -203,3 +203,8 @@ html[data-reduce-motion=true] .pm-portrait-frame img{animation:none}
 @keyframes pm-kenburns{from{transform:scale(1)}to{transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.pm-hero-name span,.pm-hero-name h1,.pm-portrait-frame,.pm-portrait-frame img,.pm-scroll-cue{animation:none!important}}
 html[data-reduce-motion=true] .pm-hero-name span,html[data-reduce-motion=true] .pm-hero-name h1,html[data-reduce-motion=true] .pm-portrait-frame,html[data-reduce-motion=true] .pm-portrait-frame img,html[data-reduce-motion=true] .pm-scroll-cue{animation:none!important}
+
+.pm-follow{padding:55px 24px;text-align:center;background:var(--shell)}
+.pm-follow h2{font:300 clamp(2rem,4vw,3.4rem) var(--font-fraunces),Baskerville,Georgia,serif;color:var(--ink);margin:14px 0 20px}
+.pm-follow>div{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.pm-follow a{display:inline-flex;align-items:center;gap:8px;color:var(--antique-bronze);font:600 10px var(--font-manrope),Inter,Arial,sans-serif;letter-spacing:.12em}
