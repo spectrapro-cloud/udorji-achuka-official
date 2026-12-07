@@ -15,7 +15,7 @@ The Backgrounds & Video module requires a separate source, author and licence UR
 | Videos | — | — | — | — | — | — | Not supplied |
 | Gallery | — | — | — | — | — | — | Not supplied |
 | Events | — | — | — | — | — | — | Not supplied |
-| News | — | — | — | — | — | — | Not supplied |
+| News | — | — | — | — | — | — | Not supplied |\n| Press | — | — | — | — | — | — | Not supplied |
 | Booking | — | — | — | — | — | — | Not supplied |
 | Contact | — | — | — | — | — | — | Not supplied |
 
