@@ -1,5 +1,5 @@
 /* PRO MAX editorial site — fresh layout system */
-.promax-site{min-height:100vh;color:var(--ink);font-family:Manrope,Arial,sans-serif;background:transparent}
+.promax-site{min-height:100vh;color:var(--ink);font-family:Manrope,Arial,sans-serif;font-size:calc(16px * var(--admin-type-scale,1));background:transparent}
 .pm-header{position:sticky;top:0;z-index:80;background:rgba(5,42,69,.96);border-bottom:1px solid rgba(198,167,95,.42);backdrop-filter:blur(18px)}
 .pm-header-inner{width:min(100% - 64px,1540px);min-height:88px;margin:auto;display:flex;align-items:center;gap:32px}
 .pm-wordmark{display:flex;flex-direction:column;gap:3px;min-width:180px;color:var(--warm-ivory)}
