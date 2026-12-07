@@ -30,7 +30,7 @@ export const defaultContent:Content = {
   {id:'costumed',src:'/images/masked-performers.webp',title:'Costumed performers',category:'Cultural moments'},
  ]
 };
-const dataFile=path.join(process.cwd(),'data','content.json');
+const dataFile=path.join(process.env.DATA_DIR||path.join(process.cwd(),'data'),'content.json');
 let writing=Promise.resolve();
 export async function getContent():Promise<Content>{ try { return {...defaultContent,...JSON.parse(await fs.readFile(dataFile,'utf8'))}; } catch(e) {if((e as NodeJS.ErrnoException).code==='ENOENT') return defaultContent; throw e;} }
 export async function saveContent(content:Content){
