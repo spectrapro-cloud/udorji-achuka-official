@@ -1,3 +1,0 @@
-import Link from 'next/link';
-import {ArrowUpRight} from 'lucide-react';
-export default function NotFound(){return <main className="site-error-state"><div className="site-error-inner"><span className="eyebrow">404 / PAGE NOT FOUND</span><div className="site-error-lockup"><span>PRINCE</span><strong>Udorji Achuka</strong><span>EZENWANTA</span></div><h1>This page is beyond the shoreline.</h1><p>The address may have changed, or the page may no longer be available. The official site is still here.</p><Link className="button-gold" href="/">RETURN TO THE HOMEPAGE <ArrowUpRight size={16}/></Link></div></main>}
