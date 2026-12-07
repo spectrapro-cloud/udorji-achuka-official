@@ -6,36 +6,31 @@ const base=process.env.TEST_URL||'http://127.0.0.1:3000';
 let browser;
 async function getBrowser(){return browser??=await chromium.launch({headless:true})}
 after(async()=>{await browser?.close()});
-test('homepage renders the artist identity and preserves the original homepage portrait',async()=>{
+test('new editorial homepage renders the approved identity and managed portrait',async()=>{
  const page=await (await getBrowser()).newPage({viewport:{width:1280,height:800}});
- await page.addInitScript(()=>sessionStorage.setItem('udorji-intro-seen','1'));
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base);
- const identity=await page.locator('.cinematic-wordmark').innerText();
+ const identity=await page.locator('.pm-wordmark').innerText();
  assert.ok(identity.includes('PRINCE')&&identity.includes('Udorji Achuka')&&identity.includes('EZENWANTA'));
-
- assert.ok((await page.locator('.cinematic-tagline').innerText()).includes('Music. Culture. Inspiration.'));
-
- assert.ok(await page.getByRole('link',{name:/BOOK PERFORMANCE/i}).count()>0);
- const portraitSrc=await page.locator('.cinematic-portrait img').getAttribute('src');
+ assert.ok((await page.locator('.pm-hero-copy>p').innerText()).includes('A sound rooted in home'));
+ assert.ok(await page.getByRole('link',{name:/BOOK THE ARTIST/i}).count()>0);
+ const portraitSrc=await page.locator('.pm-hero-visual img').getAttribute('src');
  assert.ok((portraitSrc||'').includes('udorji-original.jpg'));
  assert.deepEqual(errors,[]);
  await page.close();
  const published=readFileSync(new URL('../public/images/udorji-original.jpg',import.meta.url));
- assert.ok(published.length>10000,'the original portrait asset should be present at full resolution');
- assert.equal(published[0],0xff);
- assert.equal(published[1],0xd8);
+ assert.ok(published.length>10000,'the supplied portrait asset should be present');
+ assert.equal(published[0],0xff);assert.equal(published[1],0xd8);
 });
 test('mobile navigation, gallery lightbox and reduced motion work',async()=>{
  const page=await (await getBrowser()).newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
- await page.addInitScript(()=>sessionStorage.setItem('udorji-intro-seen','1'));
  await page.goto(base);
- const duration=await page.locator('.music-note').first().evaluate(el=>getComputedStyle(el).animationDuration);
- assert.ok(parseFloat(duration)<=0.001, 'decorative motion should be reduced to near-zero duration');
- await page.getByRole('button',{name:'Open menu'}).click();
- await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Gallery'}).click();
+ const display=await page.locator('.ocean-stage-video').first().evaluate(el=>getComputedStyle(el).display);
+ assert.equal(display,'none','ocean video must be disabled under reduced motion');
+ await page.getByRole('button',{name:'Open navigation'}).click();
+ await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('link',{name:'Gallery'}).click();
  await page.waitForURL('**/gallery');
- await page.locator('.gallery-card').first().click();
+ await page.locator('.pm-gallery-item').first().click();
  assert.equal(await page.getByRole('dialog').count(),1);
  await page.keyboard.press('Escape');
  assert.equal(await page.getByRole('dialog').count(),0);
@@ -47,11 +42,11 @@ test('booking form saves a genuine request and API rejects invalid/cross-site re
  await page.locator('[name=name]').fill('Automated Test');
  await page.locator('[name=email]').fill('automated@example.org');
  await page.locator('[name=phone]').fill('+12025550100');
- await page.locator('[name=eventType]').selectOption('Festival');
+ await page.locator('[name=eventType]').fill('Festival');
  await page.locator('[name=eventDate]').fill('2027-08-04');
  await page.locator('[name=location]').fill('Test Venue');
  await page.locator('[name=message]').fill('This is an automated integration test request.');
- await page.getByRole('button',{name:/SEND ENQUIRY/}).click();
+ await page.getByRole('button',{name:/SUBMIT BOOKING ENQUIRY/}).click();
  await page.getByRole('status').getByText(/received/i).waitFor();
  const bad=await fetch(base+'/api/booking',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({name:'short'})});
  assert.equal(bad.status,400);
