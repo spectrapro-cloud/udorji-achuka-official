@@ -268,3 +268,12 @@ html[data-reduce-motion="true"] .title-sequence{display:none!important}
 .site-error-inner h1{max-width:13ch;font:400 clamp(2.6rem,7vw,5rem)/1.02 Fraunces,Georgia,serif;color:var(--warm-ivory)}
 .site-error-inner p{max-width:54ch;color:rgba(247,243,235,.78);font-size:14px;line-height:1.85;margin:20px 0 30px}
 .site-error-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+
+/* Shared cinematic ocean stage — one active decoder, one temporary crossfade decoder */
+.ocean-stage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict;background-color:var(--abyss-blue);background-position:center;background-size:cover}
+.ocean-stage-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.ocean-stage-video.is-ready{opacity:1}
+.site-content{position:relative;z-index:1}
+body:has(.ocean-stage){background:transparent}
+@media(prefers-reduced-motion:reduce){.ocean-stage-video{display:none!important;transition:none!important}}
+html[data-reduce-motion=true] .ocean-stage-video{display:none!important}
