@@ -301,3 +301,9 @@ body:has(.persistent-player) .site-footer{padding-bottom:82px}
 .admin-status-row small{grid-column:1/-1;color:var(--ink-soft);line-height:1.6}
 .admin-check{display:flex!important;align-items:center;gap:8px}
 .admin-check input{width:18px;height:18px;accent-color:var(--azure-500)}
+
+.press-approved-bio,.press-approved-quotes,.press-approved-facts,.press-media-contact{margin-top:28px;padding-top:20px;border-top:1px solid var(--wet-sand)}
+.press-approved-bio p,.press-approved-facts p{white-space:pre-line;line-height:1.8}
+.press-approved-quotes blockquote{margin:16px 0;padding-left:18px;border-left:2px solid var(--champagne);font:400 18px/1.55 Fraunces,Georgia,serif;color:var(--ink)}
+.press-media-contact strong{font-size:10px;letter-spacing:.16em;color:var(--ink-soft)}
+.press-media-contact p{margin:8px 0}
