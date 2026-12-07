@@ -227,3 +227,23 @@ html[data-reduce-motion="true"] .title-sequence{display:none!important}
 .event-archive-row strong{font-size:13px;color:var(--ink)}
 .event-archive-row span{font-size:11px;color:var(--ink-soft)}
 .event-archive-row a{color:var(--antique-bronze)}
+
+/* Exact three-line artist lockup from the approved typography specification */
+.cinematic-wordmark{align-items:flex-start;gap:7px;line-height:1;filter:none!important;margin:32px 0 12px}
+.cinematic-wordmark span:first-child,.cinematic-wordmark .cinematic-alias{font:600 11px/1.4 Manrope,Inter,sans-serif!important;letter-spacing:.28em!important;color:var(--champagne)!important;text-shadow:none!important}
+.cinematic-wordmark strong{font:400 clamp(24px,8vw,clamp(3.25rem,12vw,11rem))/0.9 Fraunces,Georgia,serif!important;letter-spacing:-.03em!important;color:var(--warm-ivory)!important;text-shadow:none!important}
+.cinematic-wordmark .cinematic-alias{letter-spacing:.34em!important}
+.brand-words{gap:2px!important;align-items:flex-start}
+.brand-words>span{font:600 7px/1.2 Manrope,Inter,sans-serif!important;letter-spacing:.28em!important;color:var(--champagne)!important}
+.brand-words strong{font:400 16px/.95 Fraunces,Georgia,serif!important;letter-spacing:-.015em!important;color:var(--warm-ivory)!important}
+.brand-words small{font:600 7px/1.2 Manrope,Inter,sans-serif!important;letter-spacing:.34em!important;color:var(--champagne)!important}
+.page-banner-brand{display:flex;flex-direction:column;align-items:flex-end;gap:3px;color:var(--champagne)!important;letter-spacing:.28em!important}
+.page-banner-brand small{font:600 7px/1.2 Manrope,Inter,sans-serif;letter-spacing:.28em}
+.page-banner-brand strong{font:400 21px/.95 Fraunces,Georgia,serif;letter-spacing:-.02em;color:var(--warm-ivory)}
+.page-banner-brand small:last-child{letter-spacing:.34em}
+.artist-name-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:22px 0 28px;max-width:100%}
+.artist-name-lockup span{font:600 11px/1.2 Manrope,Inter,sans-serif;letter-spacing:.28em;color:var(--champagne)}
+.artist-name-lockup strong{font:400 clamp(24px,5vw,58px)/.9 Fraunces,Georgia,serif;letter-spacing:-.03em;color:var(--ink)}
+.artist-name-lockup span:last-child{letter-spacing:.34em}
+.press-name-lockup{margin:0 0 22px}
+@media(max-width:480px){.brand-words strong{font-size:13px!important}.page-banner-brand strong{font-size:17px}.cinematic-wordmark{gap:5px}}
