@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 20
           cache: npm
-      - name: Install dependencies
+      - name: Validate ocean asset script\n        run: bash -n scripts/prepare-ocean-assets.sh\n      - name: Install dependencies
         run: npm ci
       - name: Lint
         run: npm run lint
