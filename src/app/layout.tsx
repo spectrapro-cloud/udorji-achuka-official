@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import './promax-foundation.css';
 import { siteUrl } from '@/lib/site';
+import {getSiteSettings} from '@/lib/site-settings';
 
 export async function generateMetadata(): Promise<Metadata> {
   const base = await siteUrl();
@@ -27,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: base,
       title: 'PRINCE / Udorji Achuka / EZENWANTA — The Modern African Icon',
       description: 'Official artist website. Music and cultural heritage rooted in Abbi, Delta State, Nigeria.',
-      images: [{ url: '/images/udorji-original.jpg', width: 605, height: 750, alt: 'PRINCE / Udorji Achuka / EZENWANTA' }],
+      images: [{ url: homeSEO.ogImage || '/images/udorji-original.jpg', width: 605, height: 750, alt: 'PRINCE / Udorji Achuka / EZENWANTA' }],
     },
     robots: { index: true, follow: true },
   };
