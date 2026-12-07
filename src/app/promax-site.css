@@ -2,7 +2,8 @@
 .promax-site{min-height:100vh;color:var(--ink);font-family:Manrope,Arial,sans-serif;font-size:calc(16px * var(--admin-type-scale,1));background:transparent}
 .pm-header{position:sticky;top:0;z-index:80;background:rgba(5,42,69,.96);border-bottom:1px solid rgba(198,167,95,.42);backdrop-filter:blur(18px)}
 .pm-header-inner{width:min(100% - 64px,1540px);min-height:88px;margin:auto;display:flex;align-items:center;gap:32px}
-.pm-wordmark{display:flex;flex-direction:row;align-items:center;gap:12px;min-width:180px;color:var(--warm-ivory)}\n.pm-wordmark>img{width:42px;height:42px;flex:none}\n.pm-wordmark-copy{display:flex;flex-direction:column;gap:3px}
+.pm-wordmark{display:flex;flex-direction:row;align-items:center;gap:12px;min-width:180px;color:var(--warm-ivory)}
+.pm-wordmark>img{width:42px;height:42px;flex:none}\n.pm-wordmark-copy{display:flex;flex-direction:column;gap:3px}
 .pm-wordmark span{font:600 9px/1.1 Manrope,Arial,sans-serif;letter-spacing:.3em;color:var(--champagne)}
 .pm-wordmark strong{font:400 24px/.95 Fraunces,Georgia,serif;letter-spacing:-.02em}
 .pm-desktop-nav{display:flex;justify-content:center;align-items:center;gap:clamp(10px,1.35vw,23px);flex:1}
