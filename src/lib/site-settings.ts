@@ -4,10 +4,10 @@ import path from 'node:path';
 export const backgroundSections=['home','about','music','releases','videos','gallery','events','news','press','booking','contact'] as const;
 export type BackgroundSection=typeof backgroundSections[number];
 export type ClipMeta={duration:number;width:number;height:number};
-export type BackgroundAsset={desktop:string;mobile:string;desktopMeta:ClipMeta|null;mobileMeta:ClipMeta|null;poster:string;source:string;author:string;licenseUrl:string;loopMode:'cross-dissolve';enabled:boolean};
+export type BackgroundAsset={desktop:string;mobile:string;desktopMeta:ClipMeta|null;mobileMeta:ClipMeta|null;desktopPoster:string;mobilePoster:string;source:string;author:string;licenseUrl:string;loopMode:'ping-pong';enabled:boolean};
 export type PageSEO={title:string;description:string;ogImage:string;canonical:string};
 export type SiteSettings={backgrounds:Record<BackgroundSection,BackgroundAsset>;appearance:{surface:'warm-ivory'|'shell'|'architectural-white';accent:'champagne'|'seafoam'|'azure';fontScale:'compact'|'standard'|'editorial';reduceMotionDefault:boolean};seo:Record<string,PageSEO>};
-const blank:BackgroundAsset={desktop:'',mobile:'',desktopMeta:null,mobileMeta:null,poster:'',source:'',author:'',licenseUrl:'',loopMode:'cross-dissolve',enabled:false};
+const blank:BackgroundAsset={desktop:'',mobile:'',desktopMeta:null,mobileMeta:null,desktopPoster:'',mobilePoster:'',source:'',author:'',licenseUrl:'',loopMode:'cross-dissolve',enabled:false};
 const pages=['home','about','music','releases','videos','gallery','events','news','press','booking','contact'];
 export const defaultSiteSettings:SiteSettings={
  backgrounds:Object.fromEntries(backgroundSections.map(key=>[key,{...blank}])) as Record<BackgroundSection,BackgroundAsset>,
