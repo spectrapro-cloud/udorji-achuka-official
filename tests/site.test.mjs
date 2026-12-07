@@ -59,6 +59,8 @@ test('booking form saves a genuine request and API rejects invalid/cross-site re
  assert.equal(csrf.status,403);
  await page.close();
 });
+test('general contact form stores a validated private message',async()=>{const page=await (await getBrowser()).newPage();await page.goto(base+'/contact');await page.locator('[name=name]').fill('Contact Test');await page.locator('[name=email]').fill('contact@example.org');await page.locator('[name=subject]').fill('General website enquiry');await page.locator('[name=message]').fill('This is a valid automated general contact message.');await page.getByRole('button',{name:/SEND MESSAGE/}).click();await page.getByRole('status').getByText(/sent to the private management inbox/i).waitFor();const bad=await fetch(base+'/api/contact',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({name:'A',email:'invalid',subject:'x',message:'short'})});assert.equal(bad.status,400);const csrf=await fetch(base+'/api/contact',{method:'POST',headers:{origin:'https://evil.example','content-type':'application/json'},body:'{}'});assert.equal(csrf.status,403);await page.close();});
+test('press kit endpoint returns a valid ZIP download',async()=>{const response=await fetch(base+'/api/press-kit');assert.equal(response.status,200);assert.match(response.headers.get('content-type')||'',/application\\/zip/);const bytes=Buffer.from(await response.arrayBuffer());assert.equal(bytes[0],0x50);assert.equal(bytes[1],0x4b);});
 test('admin and social publishing APIs remain protected before owner credentials are configured',async()=>{
  const [content,promotions,upload,readiness,aiAssist,publishHistory,publish,tiktokInfo,tiktokStatus]=await Promise.all([
   fetch(base+'/api/admin/content'),
