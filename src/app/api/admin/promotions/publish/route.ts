@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { isAdmin, sameOrigin } from '@/lib/auth';
 import { listPromotions } from '@/lib/promotions';
@@ -240,7 +241,11 @@ async function publishInstagram(input: { caption: string; mediaUrl: string }, co
 }
 
 export async function POST(req: Request) {
-  if (!sameOrigin(req) || !await isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  const expected=process.env.CRON_SECRET||'';
+  const authorization=req.headers.get('authorization')||'';
+  const supplied=authorization.startsWith('Bearer ')?authorization.slice(7):'';
+  const cronAuthorized=Boolean(expected&&supplied&&expected.length===supplied.length&&timingSafeEqual(Buffer.from(expected),Buffer.from(supplied)));
+  if (!cronAuthorized && (!sameOrigin(req) || !await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return NextResponse.json({ error: 'Invalid JSON.' }, { status: 400 }); }
   const promotionId = typeof body.promotionId === 'string' ? body.promotionId : '';
