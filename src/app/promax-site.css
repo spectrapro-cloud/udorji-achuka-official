@@ -181,7 +181,7 @@ html[data-reduce-motion=true] .pm-portrait-frame img{animation:none}
 
 .pm-video-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--deep-ocean)}
 
-.pm-press{background:var(--warm-ivory)}
+.pm-press{background:transparent}.pm-page-intro-ivory{background:var(--warm-ivory);color:var(--ink)}.pm-page-intro-ivory h1{color:var(--ink)}.pm-page-intro-ivory>p{color:var(--ink-soft)}.pm-page-intro-ivory .pm-kicker{color:var(--antique-bronze)}
 
 .pm-carousel-dots{position:absolute;right:18px;bottom:-28px;display:flex;gap:9px;align-items:center}
 .pm-carousel-dots button{width:7px;height:7px;padding:0;border:1px solid var(--champagne);border-radius:50%;background:transparent}
