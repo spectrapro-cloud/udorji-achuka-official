@@ -256,3 +256,15 @@ html[data-reduce-motion="true"] .title-sequence{display:none!important}
 .contact-inbox-row{padding:18px 0;border-top:1px solid var(--wet-sand)}
 .contact-inbox-row h3{font:20px Georgia,serif;color:var(--ink)}
 .contact-inbox-row p{font-size:13px;line-height:1.7;color:var(--ink-soft)}
+
+/* Branded not-found and recoverable error states */
+.site-error-state{min-height:100svh;display:grid;place-items:center;padding:48px 22px;background:radial-gradient(ellipse at 72% 18%,var(--ocean-500),var(--deep-ocean) 52%,var(--abyss-blue));color:var(--warm-ivory)}
+.site-error-inner{width:min(100%,760px);text-align:left}
+.site-error-inner>.eyebrow{color:var(--champagne)}
+.site-error-lockup{display:flex;flex-direction:column;gap:6px;margin:42px 0 36px}
+.site-error-lockup span{font:600 11px/1.2 Manrope,Inter,sans-serif;letter-spacing:.28em;color:var(--champagne)}
+.site-error-lockup strong{font:400 clamp(2.2rem,7vw,5.5rem)/.9 Fraunces,Georgia,serif;letter-spacing:-.03em;color:var(--warm-ivory)}
+.site-error-lockup span:last-child{letter-spacing:.34em}
+.site-error-inner h1{max-width:13ch;font:400 clamp(2.6rem,7vw,5rem)/1.02 Fraunces,Georgia,serif;color:var(--warm-ivory)}
+.site-error-inner p{max-width:54ch;color:rgba(247,243,235,.78);font-size:14px;line-height:1.85;margin:20px 0 30px}
+.site-error-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
