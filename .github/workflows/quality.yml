@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main, feat/pro-max-deep-ocean-rebuild]
   push:
-    branches: [main]
+    branches: [main, feat/pro-max-deep-ocean-rebuild]
 permissions:
   contents: read
 concurrency:
