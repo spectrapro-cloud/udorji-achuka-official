@@ -4,7 +4,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 export type EnquiryStatus='new'|'reviewing'|'confirmed'|'declined';
 export type Enquiry={id:string;name:string;email:string;phone:string;eventType:string;eventDate:string;location:string;message:string;createdAt:string;status:EnquiryStatus;notes?:string;assignedTo?:string};
-const file=path.join(process.cwd(),'data','enquiries.json');
+const file=path.join(process.env.DATA_DIR||path.join(process.cwd(),'data'),'enquiries.json');
 let queue:Promise<unknown>=Promise.resolve();
 async function write(items:Enquiry[]){await fs.mkdir(path.dirname(file),{recursive:true});const tmp=file+'.'+process.pid+'.tmp';await fs.writeFile(tmp,JSON.stringify(items,null,2),{mode:0o600});await fs.rename(tmp,file);}
 export async function listEnquiries():Promise<Enquiry[]>{try{const raw=JSON.parse(await fs.readFile(file,'utf8')) as Array<Record<string,unknown>>;return raw.map(item=>({...item,status:item.status==='confirmed'||item.status==='declined'||item.status==='reviewing'?item.status:'new'} as Enquiry));}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return [];throw e;}}
