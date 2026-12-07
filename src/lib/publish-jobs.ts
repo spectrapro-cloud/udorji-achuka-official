@@ -103,7 +103,7 @@ export async function createPrivateMediaUrl(mediaUrl: string, expiresIn = 1800):
 }
 
 export async function hasCompletedPublishAttempt(promotionId:string,provider:PublishProvider):Promise<boolean>{
- const rows=await request('social_publish_jobs?select=id&promotion_id=eq.'+encodeURIComponent(promotionId)+'&provider=eq.'+provider+'&status=in.(publishing,published)&limit=1') as {id:string}[];
+ const rows=await request('social_publish_jobs?select=id&promotion_id=eq.'+encodeURIComponent(promotionId)+'&provider=eq.'+provider+'&status=eq.published&limit=1') as {id:string}[];
  return rows.length>0;
 }
 export async function hasRecentScheduledAttempt(promotionId:string,provider:PublishProvider):Promise<boolean>{
