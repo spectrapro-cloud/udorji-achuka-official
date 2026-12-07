@@ -1,7 +1,7 @@
 import 'server-only';
 import {promises as fs} from 'node:fs';
 import path from 'node:path';
-export const backgroundSections=['home','about','music','releases','videos','gallery','events','news','booking','contact'] as const;
+export const backgroundSections=['home','about','music','releases','videos','gallery','events','news','press','booking','contact'] as const;
 export type BackgroundSection=typeof backgroundSections[number];
 export type BackgroundAsset={desktop:string;mobile:string;poster:string;source:string;author:string;licenseUrl:string;loopMode:'cross-dissolve';enabled:boolean};
 export type PageSEO={title:string;description:string;ogImage:string;canonical:string};
