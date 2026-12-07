@@ -116,3 +116,10 @@ The private dashboard now exposes the 14 management areas named in the master br
 - **Website Appearance** permits only the approved palette, surface and type scale options.
 
 The global audio provider survives client-side page navigation and provides previous/next, shuffle, repeat, seek and volume controls. Uploaded media endpoints support HTTP byte ranges so browser seeking can work without downloading the entire file first.
+
+
+## Independent public-site architecture
+
+The public home route and the public content routes now render through `src/components/ProMaxSite.tsx` and the dedicated `promax-site.css` design system. The earlier public `Site.tsx` component is no longer imported by public routes and remains only as legacy source during migration. The new design uses a restrained editorial layout, artist portrait carousel, section-specific translucent surfaces, monogram and responsive navigation. It does not rely on the earlier homepage component layout.
+
+The shared ocean stage is a single site-wide layer. It can switch clips by page section, crossfade loop boundaries with a maximum of two temporary decoders, and falls back to the poster when motion preferences, data-saver settings, low-core hardware, viewport visibility or sustained frame delivery indicate that video should not play. The stage is deliberately inactive until real, licensed footage has been uploaded and enabled.
